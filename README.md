@@ -186,8 +186,9 @@ The shell and tmux files are links into the repository, so a change applies in t
 
 Install Ghostty with `brew bundle --file Brewfile`. The installer links `ghostty/config` to `~/.config/ghostty/config`, which Ghostty reads on macOS. Press Cmd+Shift+, in Ghostty to reload the config after you edit it.
 
-The file sets three options:
+The file sets four options:
 
+- `theme = Catthode` is the color theme. Run `ghostty +list-themes` to browse others, and change the name in `ghostty/config`.
 - `macos-option-as-alt = false` keeps Option free for Danish symbols. With `true`, Option+8 would send Alt+8 instead of `{`.
 - `copy-on-select = clipboard` copies a selection to the system clipboard when you release the mouse button.
 - `clipboard-write = allow` lets tmux and Neovim set the clipboard with OSC 52 without a prompt.
