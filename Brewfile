@@ -16,6 +16,9 @@ brew "fd"
 brew "hunk"
 brew "midnight-commander"
 
+# Terminal app
+cask "ghostty"
+
 # Languages and package managers
 brew "node"
 brew "uv"

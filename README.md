@@ -19,6 +19,11 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - ✅ on a window whose agent has finished, and ❓ on one that waits for your answer
   - Copied text goes to the system clipboard
 
+- **Ghostty Configuration:** A small config for the Ghostty terminal app:
+  - Option stays a normal key, so Danish symbols such as `{`, `[` and `@` still work
+  - Selected text is copied to the system clipboard when you release the mouse button
+  - Links are clickable with Cmd+click, also inside tmux
+
 - **Neovim Configuration:** VS Code-style editing shortcuts, multicursors, Telescope file tabs, and Git previews with Danish-keyboard alternatives (from [romaklimenko/nvim](https://github.com/romaklimenko/nvim))
   - Integrated as git submodule
   - Shared across macOS and Linux
@@ -114,6 +119,8 @@ dotfiles/
 │   ├── hooks/
 │   │   └── tmux-agent-state.sh # Marks a tmux window as done or waiting
 │   └── settings.json # Global settings
+├── ghostty/
+│   └── config        # Ghostty config, linked to ~/.config/ghostty/config
 ├── git/
 │   └── ignore        # Global git ignore, installed to ~/.config/git/ignore
 ├── install/          # Installation script and GitHub Pages
@@ -174,6 +181,18 @@ dotsync   # Apply the local repo without pulling (for testing changes)
 ```
 
 The shell and tmux files are links into the repository, so a change applies in the next shell, or after Ctrl+Space, `r` in tmux. The Claude and Codex files are copies: run `dotsync` after you change `agents/`, `claude/` or `git/ignore`.
+
+### Ghostty
+
+Install Ghostty with `brew bundle --file Brewfile`. The installer links `ghostty/config` to `~/.config/ghostty/config`, which Ghostty reads on macOS. Press Cmd+Shift+, in Ghostty to reload the config after you edit it.
+
+The file sets three options:
+
+- `macos-option-as-alt = false` keeps Option free for Danish symbols. With `true`, Option+8 would send Alt+8 instead of `{`.
+- `copy-on-select = clipboard` copies a selection to the system clipboard when you release the mouse button.
+- `clipboard-write = allow` lets tmux and Neovim set the clipboard with OSC 52 without a prompt.
+
+Cmd+click opens a link such as `https://example.com`. With tmux mouse mode on, tmux can take the click. Hold Shift while you click to let Ghostty handle it. A file path such as `writers.py:169` is not a URL, so Ghostty does not open it in your editor.
 
 ### Update Neovim Configuration
 

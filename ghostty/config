@@ -1,0 +1,12 @@
+# Ghostty config, linked to ~/.config/ghostty/config by install.sh.
+# Reload it with Cmd+Shift+, (macOS) while Ghostty is running.
+
+# Keep Option for typing Danish-layout symbols such as { } [ ] | @.
+# Do not turn it into Alt, because Option+8 and Option+7 would stop working.
+macos-option-as-alt = false
+
+# Copy a mouse selection to the system clipboard as soon as you release the button.
+copy-on-select = clipboard
+
+# Let programs in the terminal (tmux, Neovim) set the clipboard with OSC 52.
+clipboard-write = allow
