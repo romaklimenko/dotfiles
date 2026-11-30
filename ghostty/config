@@ -14,5 +14,7 @@ copy-on-select = clipboard
 # Let programs in the terminal (tmux, Neovim) set the clipboard with OSC 52.
 clipboard-write = allow
 
-# App icon style in the Dock and the app switcher.
-macos-icon = blueprint
+# Use the Terminal.app icon in the Dock and the app switcher.
+# The path points at the system file, so the repository holds no copy of Apple's artwork.
+macos-icon = custom
+macos-custom-icon = /System/Applications/Utilities/Terminal.app/Contents/Resources/Terminal.icns
