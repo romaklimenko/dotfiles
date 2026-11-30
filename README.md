@@ -346,6 +346,8 @@ The zsh configuration includes:
 
 The tmux config is for running several coding agents side by side, on macOS and Ubuntu. Install tmux with `brew install tmux` on macOS (it is in the Brewfile) or `sudo apt install tmux` on Ubuntu.
 
+The config needs tmux 3.2 or later. Check yours with `tmux -V`. On an older tmux, attaching shows errors such as `invalid option: terminal-features`. On an Apple silicon Mac, look for an old Intel Homebrew tmux in `/usr/local/bin`: `which -a tmux` lists every copy, and the one in `/opt/homebrew/bin` must come first. The `:ws` command in the tmux command prompt needs tmux 3.8. Ubuntu 24.04 ships tmux 3.4, so on Ubuntu use the `ws` shell function instead.
+
 ### Open one session per workspace
 
 Give each workspace in `~/Work` its own tmux session, and give each agent its own window in that session. Open a workspace with `ws`:
