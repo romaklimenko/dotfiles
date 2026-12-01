@@ -4,9 +4,15 @@
 # Color theme. List the choices with: ghostty +list-themes
 theme = Catthode
 
-# Keep Option for typing Danish-layout symbols such as { } [ ] | @.
-# Do not turn it into Alt, because Option+8 and Option+7 would stop working.
-macos-option-as-alt = false
+# Left Option is Alt, so tmux gets Alt keys: Ctrl+Space, then Alt+arrows
+# resizes a pane. Right Option still types Danish-layout symbols such as
+# { } [ ] | @ (Right Option+8 gives {).
+macos-option-as-alt = left
+
+# Ghostty maps Alt+Left and Alt+Right to word jumps (Esc b, Esc f). Remove
+# them so tmux receives Alt+Left and Alt+Right for resizing.
+keybind = alt+left=unbind
+keybind = alt+right=unbind
 
 # Copy a mouse selection to the system clipboard as soon as you release the button.
 copy-on-select = clipboard

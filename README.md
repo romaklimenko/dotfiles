@@ -19,7 +19,8 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - Copied text goes to the system clipboard
 
 - **Ghostty Configuration:** A small config for the Ghostty terminal app:
-  - Option stays a normal key, so Danish symbols such as `{`, `[` and `@` still work
+  - Left Option works as Alt, so Ctrl+Space, then Alt+arrows resizes tmux panes
+  - Right Option still types Danish symbols such as `{`, `[` and `@`
   - Selected text is copied to the system clipboard when you release the mouse button
   - Links are clickable with Cmd+click, also inside tmux
 
@@ -186,7 +187,8 @@ Install Ghostty with `brew bundle --file Brewfile`. The installer links `ghostty
 The file sets these options:
 
 - `theme = Catthode` is the color theme. Run `ghostty +list-themes` to browse others, and change the name in `ghostty/config`.
-- `macos-option-as-alt = false` keeps Option free for Danish symbols. With `true`, Option+8 would send Alt+8 instead of `{`.
+- `macos-option-as-alt = left` makes the left Option key work as Alt, so tmux and shells get Alt keys. The right Option key still types Danish symbols: Right Option+8 gives `{`. Left Option+8 now sends Alt+8, so use the right Option key for symbols.
+- `keybind = alt+left=unbind` and `keybind = alt+right=unbind` remove Ghostty's word-jump keys. By default Ghostty turns Alt+Left into Esc b, which tmux doesn't read as Alt+Left. Without the defaults, Ctrl+Space, then Alt+arrows resizes the current tmux pane by 5 cells. You can keep pressing Alt+arrows without the prefix for about half a second.
 - `copy-on-select = clipboard` copies a selection to the system clipboard when you release the mouse button.
 - `clipboard-write = allow` lets tmux and Neovim set the clipboard with OSC 52 without a prompt.
 - `macos-icon = custom` with `macos-custom-icon` shows the Terminal.app icon in the Dock and the app switcher. The path points at `Terminal.icns` inside Terminal.app, so the repository holds no copy of Apple's icon. Finder still shows the Ghostty icon, because Ghostty can't change the icon in its signed app bundle.
