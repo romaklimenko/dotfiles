@@ -16,6 +16,7 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - Ctrl+æ prefix, one session per workspace opened with `ws`, one window per agent
   - tmux windows and panes named after the agent's session, or after the folder at a shell prompt
   - Ctrl+æ, `w` lists every workspace and agent, so you can switch between them
+  - A highlighted PREFIX in the status bar while tmux waits for the next key
   - Copied text goes to the system clipboard
 
 - **Ghostty Configuration:** A small config for the Ghostty terminal app:
@@ -390,6 +391,8 @@ Ctrl+æ, `s` shows only the sessions, one per workspace. Both lists open without
 ### Keys
 
 The prefix is Ctrl+æ, the key right of L on a Danish keyboard. Press it, release it, and then press the key in the table. Ctrl+æ, `?` lists every key.
+
+While tmux waits for the key after the prefix, a highlighted `PREFIX` appears left of the clock in the status bar. It goes away after you press the next key.
 
 Ctrl+Space works as a second prefix, and every key in the table works after it too. Use it in a terminal that can't send Ctrl+æ. Ctrl+æ has no classic control code, so tmux reads it through extended keys (`set -s extended-keys on`). Ghostty sends extended keys. Terminal.app and most Ubuntu terminals don't, so Ctrl+æ does nothing there.
 
