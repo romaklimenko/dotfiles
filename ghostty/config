@@ -2,7 +2,9 @@
 # Reload it with Cmd+Shift+, (macOS) while Ghostty is running.
 
 # Color theme. List the choices with: ghostty +list-themes
-theme = Catthode
+# Neovim uses the matching carbonfox colorscheme in nvim/lua/plugins/theme.lua,
+# so change both together.
+theme = Carbonfox
 
 # Left Option is Alt, so tmux gets Alt keys: Ctrl+æ, then Alt+arrows
 # resizes a pane. Right Option still types Danish-layout symbols such as

@@ -188,7 +188,7 @@ Install Ghostty with `brew bundle --file Brewfile`. The installer links `ghostty
 
 The file sets these options:
 
-- `theme = Catthode` is the color theme. Run `ghostty +list-themes` to browse others, and change the name in `ghostty/config`.
+- `theme = Carbonfox` is the color theme. Neovim uses the matching Carbonfox colorscheme from nightfox.nvim, so the editor and the terminal around it have the same background. To switch, pick a theme that also exists for Neovim, then change the name in `ghostty/config` and the plugin in `nvim/lua/plugins/theme.lua`. Run `ghostty +list-themes` to browse the Ghostty themes.
 - `macos-option-as-alt = left` makes the left Option key work as Alt, so tmux and shells get Alt keys. The right Option key still types Danish symbols: Right Option+8 gives `{`. Left Option+8 now sends Alt+8, so use the right Option key for symbols.
 - `copy-on-select = clipboard` copies a selection to the system clipboard when you release the mouse button.
 - `clipboard-write = allow` lets tmux and Neovim set the clipboard with OSC 52 without a prompt.
