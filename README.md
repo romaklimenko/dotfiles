@@ -15,12 +15,13 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
 - **tmux Configuration:** Made for running several coding agents side by side:
   - Ctrl+B prefix, one session per workspace opened with `ws`, one window per agent
   - tmux windows and panes named after the agent's session, or after the folder at a shell prompt
-  - Ctrl+B, `w` lists every workspace and agent, so you can switch between them
+  - Alt+W, or Ctrl+B, `w`, lists every workspace and agent, so you can switch between them
+  - Alt shortcuts that skip the prefix, such as Alt+2 for window 2
   - A highlighted PREFIX in the status bar while tmux waits for the next key
   - Copied text goes to the system clipboard
 
 - **Ghostty Configuration:** A small config for the Ghostty terminal app:
-  - Left Option works as Alt, so Ctrl+B, then Alt+arrows resizes tmux panes
+  - Left Option works as Alt, for tmux shortcuts such as Alt+W, and Ctrl+B, then Alt+arrows
   - Alt+Left and Alt+Right still jump by word in the shell
   - Right Option still types Danish symbols such as `{`, `[` and `@`
   - Selected text is copied to the system clipboard when you release the mouse button
@@ -349,9 +350,9 @@ The zsh configuration includes:
 
 ## tmux
 
-The tmux config is for running several coding agents side by side, on macOS and Ubuntu. Install tmux with `brew install tmux` on macOS (it is in the Brewfile) or `sudo apt install tmux` on Ubuntu.
+The tmux config is for running several coding agents side by side, on macOS and Ubuntu. Install tmux with `brew install tmux` on macOS. It is in the Brewfile.
 
-The config needs tmux 3.2 or later. Check yours with `tmux -V`. On an older tmux, attaching shows errors such as `invalid option: terminal-features`. On an Apple silicon Mac, look for an old Intel Homebrew tmux in `/usr/local/bin`: `which -a tmux` lists every copy, and the one in `/opt/homebrew/bin` must come first. The `:ws` command in the tmux command prompt needs tmux 3.8. Ubuntu 24.04 ships tmux 3.4, so on Ubuntu use the `ws` shell function instead.
+The config needs tmux 3.8 or later. Check yours with `tmux -V`. On an older tmux, attaching shows errors about unknown commands or options. On an Apple silicon Mac, look for an old Intel Homebrew tmux in `/usr/local/bin`: `which -a tmux` lists every copy, and the one in `/opt/homebrew/bin` must come first. Ubuntu 24.04 ships tmux 3.4, which is too old, so install tmux there another way, such as Homebrew on Linux.
 
 ### Open one session per workspace
 
@@ -368,9 +369,9 @@ When an agent is running in the pane, there's no shell prompt to type `ws` at. U
 
 In a session, press Ctrl+B and then `c` to open a new window in the workspace folder, and start an agent there.
 
-### Switch between agents with Ctrl+B, w
+### Switch between agents with Alt+W or Ctrl+B, w
 
-Press Ctrl+B, then `w`. A list opens with every session and its windows, one window per agent, named after the agent's session.
+Press Alt+W, or press Ctrl+B, then `w`. A list opens with every session and its windows, one window per agent, named after the agent's session.
 
 Each session is one workspace, and `(attached)` marks the one a terminal shows now. Under it are its windows, numbered `1:`, `2:` and so on, and `*` marks the window you are in. The list unfolds the window you are in, so its pane gets a line of its own that repeats the window's name: it is the same agent, once as the window and once as its pane. Each line starts with a key in brackets, such as `(3)`. Press that key to go there at once.
 
@@ -386,7 +387,7 @@ Use these keys in the list:
 | `x` | Close the selected window, after you confirm |
 | Esc or `q` | Close the list |
 
-Ctrl+B, `s` shows only the sessions, one per workspace. Both lists open without the preview.
+Alt+S, or Ctrl+B, `s`, shows only the sessions, one per workspace. Both lists open without the preview.
 
 ### Keys
 
@@ -411,6 +412,7 @@ tmux catches Ctrl+B before the program in the pane sees it. In Neovim, Ctrl+B sc
 | Ctrl+B, `h` `j` `k` `l` | Move to the pane on the left, below, above or on the right |
 | Ctrl+B, Alt+arrows | Resize the pane by 5 cells. Keep pressing Alt+arrows within half a second to resize more |
 | Ctrl+B, `z` | Zoom the pane to the full window, or back |
+| Ctrl+B, `*` | Open a floating pane over the window, in the current pane's folder. Close it with `exit` or Ctrl+B, `x` |
 | Ctrl+B, `!` | Move the pane to a window of its own |
 | Ctrl+B, `x` | Close the pane, after you confirm |
 | Ctrl+B, `[` | Scroll back through the pane's output and copy text, as described in "Copy text" below. `q` leaves. The mouse wheel scrolls too |
@@ -420,6 +422,22 @@ tmux catches Ctrl+B before the program in the pane sees it. In Neovim, Ctrl+B sc
 | Ctrl+B, `r` | Reload the config |
 | Ctrl+B, `:` | Type a tmux command, such as `ws backstage` or `kill-session` |
 | Ctrl+B, Ctrl+B | Send Ctrl+B to the program in the pane |
+
+These keys work without the prefix. Hold Alt and press the same key you'd press after Ctrl+B. In Ghostty on macOS, Alt is the left Option key.
+
+| Keys | Action |
+| --- | --- |
+| Alt+W | List sessions and windows, and switch |
+| Alt+S | List sessions, and switch |
+| Alt+1 to Alt+9 | Go to that window |
+| Alt+C | Open a new window in the current pane's folder |
+| Alt+H, Alt+J, Alt+K, Alt+L | Move to the pane on the left, below, above or on the right |
+| Alt+Z | Zoom the pane to the full window, or back |
+| Alt+X | Close the pane, after you confirm |
+| Alt+R | Reload the config |
+| Alt+' | Open a floating pane. `*` needs Shift on a Danish keyboard, so Alt uses `'`, the same key without Shift. Alt+Shift+' works too |
+
+tmux catches these keys before the program in the pane sees them. In zsh and bash, they replace commands few people use, such as Alt+C, which capitalizes a word. Alt+B and Alt+F still reach the shell, so Alt+Left and Alt+Right jump by word. GNOME Terminal and some other Linux terminals use Alt+1 to Alt+9 to switch their own tabs. If Alt+2 doesn't change the tmux window there, turn off that shortcut in the terminal's preferences.
 
 These commands work in any shell:
 
