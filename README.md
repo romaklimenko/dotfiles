@@ -430,6 +430,8 @@ These keys work without the prefix. Hold Alt and press the same key you'd press 
 | Alt+W | List sessions and windows, and switch |
 | Alt+S | List sessions, and switch |
 | Alt+1 to Alt+9 | Go to that window |
+| Alt+Shift+Left, Alt+Shift+Right | Go to the previous or next window. Plain Alt+Left and Alt+Right still jump by word in the shell |
+| Alt+Shift+Up, Alt+Shift+Down | Go to the previous or next session, in the order of the session list |
 | Alt+C | Open a new window in the current pane's folder |
 | Alt+H, Alt+J, Alt+K, Alt+L | Move to the pane on the left, below, above or on the right |
 | Alt+Z | Zoom the pane to the full window, or back |
