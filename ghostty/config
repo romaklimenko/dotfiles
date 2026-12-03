@@ -4,7 +4,7 @@
 # Color theme. List the choices with: ghostty +list-themes
 theme = Catthode
 
-# Left Option is Alt, so tmux gets Alt keys: Ctrl+æ, then Alt+arrows
+# Left Option is Alt, so tmux gets Alt keys: Ctrl+B, then Alt+arrows
 # resizes a pane. Right Option still types Danish-layout symbols such as
 # { } [ ] | @ (Right Option+8 gives {).
 # Ghostty's default Alt+Left and Alt+Right send Esc b and Esc f, which jump by

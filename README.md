@@ -13,14 +13,14 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - Tokens kept in the macOS Keychain and exported at shell start, never written to a file
 
 - **tmux Configuration:** Made for running several coding agents side by side:
-  - Ctrl+æ prefix, one session per workspace opened with `ws`, one window per agent
+  - Ctrl+B prefix, one session per workspace opened with `ws`, one window per agent
   - tmux windows and panes named after the agent's session, or after the folder at a shell prompt
-  - Ctrl+æ, `w` lists every workspace and agent, so you can switch between them
+  - Ctrl+B, `w` lists every workspace and agent, so you can switch between them
   - A highlighted PREFIX in the status bar while tmux waits for the next key
   - Copied text goes to the system clipboard
 
 - **Ghostty Configuration:** A small config for the Ghostty terminal app:
-  - Left Option works as Alt, so Ctrl+æ, then Alt+arrows resizes tmux panes
+  - Left Option works as Alt, so Ctrl+B, then Alt+arrows resizes tmux panes
   - Alt+Left and Alt+Right still jump by word in the shell
   - Right Option still types Danish symbols such as `{`, `[` and `@`
   - Selected text is copied to the system clipboard when you release the mouse button
@@ -180,7 +180,7 @@ dotpull   # Pull from GitHub and apply: links, oh-my-zsh, agent config, git igno
 dotsync   # Apply the local repo without pulling (for testing changes)
 ```
 
-The shell and tmux files are links into the repository, so a change applies in the next shell, or after Ctrl+æ, `r` in tmux. The Claude and Codex files are copies: run `dotsync` after you change `agents/`, `claude/` or `git/ignore`.
+The shell and tmux files are links into the repository, so a change applies in the next shell, or after Ctrl+B, `r` in tmux. The Claude and Codex files are copies: run `dotsync` after you change `agents/`, `claude/` or `git/ignore`.
 
 ### Ghostty
 
@@ -194,7 +194,7 @@ The file sets these options:
 - `clipboard-write = allow` lets tmux and Neovim set the clipboard with OSC 52 without a prompt.
 - `macos-icon = custom` with `macos-custom-icon` shows the Terminal.app icon in the Dock and the app switcher. The path points at `Terminal.icns` inside Terminal.app, so the repository holds no copy of Apple's icon. Finder still shows the Ghostty icon, because Ghostty can't change the icon in its signed app bundle.
 
-Alt+Left and Alt+Right keep Ghostty's defaults. They send Esc b and Esc f, which jump by word in zsh and bash. tmux reads the same keys as Alt+B and Alt+F. After the tmux prefix, Ctrl+æ, Alt+Left and Alt+Right resize the pane instead, and so do Alt+Up and Alt+Down.
+Alt+Left and Alt+Right keep Ghostty's defaults. They send Esc b and Esc f, which jump by word in zsh and bash. tmux reads the same keys as Alt+B and Alt+F. After the tmux prefix, Ctrl+B, Alt+Left and Alt+Right resize the pane instead, and so do Alt+Up and Alt+Down.
 
 Cmd+click opens a link such as `https://example.com`. With tmux mouse mode on, tmux can take the click. Hold Shift while you click to let Ghostty handle it. A file path such as `writers.py:169` is not a URL, so Ghostty does not open it in your editor.
 
@@ -364,13 +364,13 @@ ws             # opens the current folder
 
 `ws backstage` opens `./backstage` if there is one, and `$DEV_HOME/backstage` otherwise. Tab after `ws` completes the workspace names. Outside tmux, `ws` starts the session and attaches to it. Inside tmux, it switches your view to that session. If the session already exists, `ws` goes back to it.
 
-When an agent is running in the pane, there's no shell prompt to type `ws` at. Use the tmux command prompt instead. Press Ctrl+æ, then `:`, and type `ws backstage`. It works the same as the shell command, and `ws` on its own opens the pane's folder. The pane you left keeps running in its own session. If the folder doesn't exist, tmux shows the error in the pane. Press `q` to close it.
+When an agent is running in the pane, there's no shell prompt to type `ws` at. Use the tmux command prompt instead. Press Ctrl+B, then `:`, and type `ws backstage`. It works the same as the shell command, and `ws` on its own opens the pane's folder. The pane you left keeps running in its own session. If the folder doesn't exist, tmux shows the error in the pane. Press `q` to close it.
 
-In a session, press Ctrl+æ and then `c` to open a new window in the workspace folder, and start an agent there.
+In a session, press Ctrl+B and then `c` to open a new window in the workspace folder, and start an agent there.
 
-### Switch between agents with Ctrl+æ, w
+### Switch between agents with Ctrl+B, w
 
-Press Ctrl+æ, then `w`. A list opens with every session and its windows, one window per agent, named after the agent's session.
+Press Ctrl+B, then `w`. A list opens with every session and its windows, one window per agent, named after the agent's session.
 
 Each session is one workspace, and `(attached)` marks the one a terminal shows now. Under it are its windows, numbered `1:`, `2:` and so on, and `*` marks the window you are in. The list unfolds the window you are in, so its pane gets a line of its own that repeats the window's name: it is the same agent, once as the window and once as its pane. Each line starts with a key in brackets, such as `(3)`. Press that key to go there at once.
 
@@ -386,41 +386,40 @@ Use these keys in the list:
 | `x` | Close the selected window, after you confirm |
 | Esc or `q` | Close the list |
 
-Ctrl+æ, `s` shows only the sessions, one per workspace. Both lists open without the preview.
+Ctrl+B, `s` shows only the sessions, one per workspace. Both lists open without the preview.
 
 ### Keys
 
-The prefix is Ctrl+æ, the key right of L on a Danish keyboard. Press it, release it, and then press the key in the table. Ctrl+æ, `?` lists every key.
+The prefix is Ctrl+B, the tmux default. Press it, release it, and then press the key in the table. Ctrl+B, `?` lists every key.
 
 While tmux waits for the key after the prefix, a highlighted `PREFIX` appears left of the clock in the status bar. It goes away after you press the next key.
 
-Ctrl+Space works as a second prefix, and every key in the table works after it too. Use it in a terminal that can't send Ctrl+æ. Ctrl+æ has no classic control code, so tmux reads it through extended keys (`set -s extended-keys on`). Ghostty sends extended keys. Terminal.app and most Ubuntu terminals don't, so Ctrl+æ does nothing there.
+tmux catches Ctrl+B before the program in the pane sees it. In Neovim, Ctrl+B scrolls up a page. In zsh and bash, it moves the cursor one character left. In Claude Code, it sends a running command to the background. Press Ctrl+B twice to send it to the program.
 
 | Keys | Action |
 | --- | --- |
-| Ctrl+æ, `w` | List sessions and windows, and switch |
-| Ctrl+æ, `s` | List sessions, and switch |
-| Ctrl+æ, `(` or `)` | Go to the previous or next session |
-| Ctrl+æ, `1` to `9` | Go to that window |
-| Ctrl+æ, `n` or `p` | Go to the next or previous window |
-| Ctrl+æ, `c` | Open a new window in the current pane's folder |
-| Ctrl+æ, `,` | Rename the window. The name stays until you rename it again |
-| Ctrl+æ, `&` | Close the window, after you confirm |
-| Ctrl+æ, `"` | Split the pane into top and bottom, in the same folder |
-| Ctrl+æ, `%` | Split the pane into left and right, in the same folder |
-| Ctrl+æ, `h` `j` `k` `l` | Move to the pane on the left, below, above or on the right |
-| Ctrl+æ, Alt+arrows | Resize the pane by 5 cells. Keep pressing Alt+arrows within half a second to resize more |
-| Ctrl+æ, `z` | Zoom the pane to the full window, or back |
-| Ctrl+æ, `!` | Move the pane to a window of its own |
-| Ctrl+æ, `x` | Close the pane, after you confirm |
-| Ctrl+æ, `[` | Scroll back through the pane's output and copy text, as described in "Copy text" below. `q` leaves. The mouse wheel scrolls too |
-| Ctrl+æ, `]` | Paste the text you copied last in tmux |
-| Ctrl+æ, `$` | Rename the session |
-| Ctrl+æ, `d` | Detach. The session keeps running, and `ws` brings it back |
-| Ctrl+æ, `r` | Reload the config |
-| Ctrl+æ, `:` | Type a tmux command, such as `ws backstage` or `kill-session` |
-| Ctrl+æ, Ctrl+æ | Send Ctrl+æ to the program in the pane |
-| Ctrl+Space, Ctrl+Space | Send Ctrl+Space to the program in the pane |
+| Ctrl+B, `w` | List sessions and windows, and switch |
+| Ctrl+B, `s` | List sessions, and switch |
+| Ctrl+B, `(` or `)` | Go to the previous or next session |
+| Ctrl+B, `1` to `9` | Go to that window |
+| Ctrl+B, `n` or `p` | Go to the next or previous window |
+| Ctrl+B, `c` | Open a new window in the current pane's folder |
+| Ctrl+B, `,` | Rename the window. The name stays until you rename it again |
+| Ctrl+B, `&` | Close the window, after you confirm |
+| Ctrl+B, `"` | Split the pane into top and bottom, in the same folder |
+| Ctrl+B, `%` | Split the pane into left and right, in the same folder |
+| Ctrl+B, `h` `j` `k` `l` | Move to the pane on the left, below, above or on the right |
+| Ctrl+B, Alt+arrows | Resize the pane by 5 cells. Keep pressing Alt+arrows within half a second to resize more |
+| Ctrl+B, `z` | Zoom the pane to the full window, or back |
+| Ctrl+B, `!` | Move the pane to a window of its own |
+| Ctrl+B, `x` | Close the pane, after you confirm |
+| Ctrl+B, `[` | Scroll back through the pane's output and copy text, as described in "Copy text" below. `q` leaves. The mouse wheel scrolls too |
+| Ctrl+B, `]` | Paste the text you copied last in tmux |
+| Ctrl+B, `$` | Rename the session |
+| Ctrl+B, `d` | Detach. The session keeps running, and `ws` brings it back |
+| Ctrl+B, `r` | Reload the config |
+| Ctrl+B, `:` | Type a tmux command, such as `ws backstage` or `kill-session` |
+| Ctrl+B, Ctrl+B | Send Ctrl+B to the program in the pane |
 
 These commands work in any shell:
 
@@ -431,8 +430,6 @@ These commands work in any shell:
 | `tmux kill-session -t backstage` | Close one session and everything running in it |
 | `tmux kill-server` | Close every session |
 
-On macOS, Ctrl+Space also switches the input source when you have more than one keyboard layout. If Ctrl+Space changes the layout instead of reaching tmux, turn off "Select the previous input source" in System Settings, Keyboard, Keyboard Shortcuts, Input Sources.
-
 ### Copy text
 
 Copied text goes to the system clipboard, so you can paste it anywhere with Cmd+V. tmux hands the text to the terminal (OSC 52), which also works in a tmux on another machine over ssh. On macOS it also passes the text to `pbcopy`, for terminals that ignore OSC 52, such as Terminal.app.
@@ -442,13 +439,13 @@ To copy with the mouse, drag over the text in a shell pane. The text is copied w
 Some programs take the mouse for themselves, and Claude Code can be one of them. If a drag selects nothing, use one of these instead:
 
 - Let the terminal select the text itself: hold Option while you drag in iTerm2 or Terminal.app, or Shift in Ghostty and most Linux terminals. Copy with Cmd+C. This selects what is on the screen, so with split panes the selection can run into the next pane.
-- Press Ctrl+æ, then `[`, and then drag. In copy mode tmux handles the mouse, whatever program runs in the pane.
+- Press Ctrl+B, then `[`, and then drag. In copy mode tmux handles the mouse, whatever program runs in the pane.
 
-To copy older output, scroll up with the mouse wheel first. Scrolling puts the pane in copy mode, and you can drag there. If the program in the pane takes the mouse wheel too, press Ctrl+æ, then `[`, and scroll up with PgUp.
+To copy older output, scroll up with the mouse wheel first. Scrolling puts the pane in copy mode, and you can drag there. If the program in the pane takes the mouse wheel too, press Ctrl+B, then `[`, and scroll up with PgUp.
 
 To copy with the keyboard:
 
-1. Press Ctrl+æ, then `[`. The pane's view stops following new output, and a cursor appears that you can move.
+1. Press Ctrl+B, then `[`. The pane's view stops following new output, and a cursor appears that you can move.
 2. Move to the start of the text with the arrow keys, PgUp and PgDn.
 3. Press Space to start the selection, and move to the end of the text.
 4. Press Enter. tmux copies the text and leaves copy mode.
@@ -457,7 +454,7 @@ In copy mode, Esc clears a selection you started, and `q` leaves without copying
 
 ### How panes get their names
 
-Claude Code sets the terminal title to its session name, with a status symbol in front, such as `✳ Translate recent articles to Danish`. The config shows that title without the symbol. The same name appears in the status bar, in the terminal's tab title after the session name, and in Ctrl+æ, `w`.
+Claude Code sets the terminal title to its session name, with a status symbol in front, such as `✳ Translate recent articles to Danish`. The config shows that title without the symbol. The same name appears in the status bar, in the terminal's tab title after the session name, and in Ctrl+B, `w`.
 
 Other panes are named this way:
 
