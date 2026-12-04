@@ -27,7 +27,7 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - Selected text is copied to the system clipboard when you release the mouse button
   - Links are clickable with Cmd+click, also inside tmux
 
-- **Neovim Configuration:** VS Code-style editing shortcuts, multicursors, Telescope file tabs, and Git previews with Danish-keyboard alternatives (from [romaklimenko/nvim](https://github.com/romaklimenko/nvim))
+- **Neovim Configuration:** VS Code-style editing shortcuts, multicursors, Telescope file tabs, Git previews, and Git staging and commits through vim-fugitive, with Danish-keyboard alternatives (from [romaklimenko/nvim](https://github.com/romaklimenko/nvim))
   - Integrated as git submodule
   - Shared across macOS and Linux
 
@@ -205,8 +205,9 @@ The Neovim submodule includes Ctrl+F for file search, Ctrl+D for multiple
 selections, Ctrl+Z for undo, and Ctrl+W for closing tabs. Telescope opens file
 results in tabs with Enter. Use F4 for project search, F6 for Git changes,
 F7 for all matching selections, and F8/Shift+F8 to switch tabs when the
-terminal captures Ctrl+Shift or Ctrl+Tab shortcuts. Press Space in normal mode
-to see the shortcut menu. See the [Neovim shortcut guide](https://github.com/romaklimenko/nvim#everyday-shortcuts)
+terminal captures Ctrl+Shift or Ctrl+Tab shortcuts. Space g s opens the
+vim-fugitive status window, where you stage files and commit. Press Space in
+normal mode to see the shortcut menu. See the [Neovim shortcut guide](https://github.com/romaklimenko/nvim#everyday-shortcuts)
 for the complete mappings and editing steps.
 
 `~/.config/nvim` links to this submodule, so source changes are already
