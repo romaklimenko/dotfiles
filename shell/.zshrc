@@ -55,6 +55,46 @@ setopt NO_BEEP
 unalias rm cp mv 2>/dev/null
 
 # -----------------------------------------------------------------------------
+# Prompt: how long the last command took
+# -----------------------------------------------------------------------------
+
+# Shows the time on the right of the next prompt, such as 120ms, 4.2s or
+# 3m 12s. An empty Enter runs no command, so it shows nothing.
+zmodload zsh/datetime
+autoload -Uz add-zsh-hook
+
+_cmd_started=
+_cmd_duration=
+
+_cmd_duration_start() {
+    _cmd_started=$EPOCHREALTIME
+}
+
+_cmd_duration_show() {
+    _cmd_duration=
+    [[ -n $_cmd_started ]] || return
+
+    local -F elapsed=$(( EPOCHREALTIME - _cmd_started ))
+    local -i ms=$(( elapsed * 1000 )) total=$elapsed
+    local -F 1 secs=$elapsed
+    _cmd_started=
+
+    if (( ms < 1000 )); then
+        _cmd_duration="${ms}ms"
+    elif (( total < 60 )); then
+        _cmd_duration="${secs}s"
+    elif (( total < 3600 )); then
+        _cmd_duration="$(( total / 60 ))m $(( total % 60 ))s"
+    else
+        _cmd_duration="$(( total / 3600 ))h $(( total % 3600 / 60 ))m"
+    fi
+}
+
+add-zsh-hook preexec _cmd_duration_start
+add-zsh-hook precmd _cmd_duration_show
+RPROMPT='%F{8}${_cmd_duration}%f'
+
+# -----------------------------------------------------------------------------
 # Aliases and functions shared with bash: workspaces, ws, Databricks
 # -----------------------------------------------------------------------------
 

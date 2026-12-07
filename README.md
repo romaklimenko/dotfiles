@@ -8,6 +8,7 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
 - **Zsh with oh-my-zsh:** One shell setup for macOS and Ubuntu:
   - `DEV_HOME` (`~/Work`, one folder per workspace) and `DOTFILES_HOME` instead of overriding `HOME`
   - The standard oh-my-zsh aliases for git, ls and archives, plus Databricks shortcuts
+  - How long the last command took, on the right of the prompt
   - Homebrew, cargo and `~/.local/bin` first on `PATH`, in login shells too
   - The `tailscale` command from the Tailscale Mac app, when the app is installed
   - Tokens kept in the macOS Keychain and exported at shell start, never written to a file
@@ -304,6 +305,7 @@ The zsh configuration includes:
 <!-- sync:shell-reference:start -->
 - **Personal roots:** `DEV_HOME` is `~/Work` and `DOTFILES_HOME` is `~/Work/dotfiles`. `HOME` is left alone, because git, ssh and most other tools read it
 - **Editor:** `EDITOR` and `VISUAL` are `nvim`. `vim` and `vi` open Neovim
+- **Prompt:** robbyrussell, plus how long the last command took on the right, such as `350ms`, `4.2s` or `3m 12s`. An empty Enter shows nothing
 - **oh-my-zsh:** robbyrussell theme with the `git`, `common-aliases`, `extract`, `gh`, `uv`, `rust`, `npm`, `python` and `codex` plugins, plus `macos` and `brew` on macOS or `ubuntu` on Ubuntu. bash gets the same alias names from `shell/.bash_aliases`. `rm`, `cp` and `mv` don't ask before they act, because coding agents run commands with these aliases and can't answer
 - **Git Shortcuts (oh-my-zsh):**
   - `gst` - git status
