@@ -316,6 +316,9 @@ The zsh configuration includes:
   - `gco`, `gsw`, `gb`, `gba`, `gm` - git checkout, switch, branch, branch --all, merge
   - `grv` - git remote --verbose
   - `glog` - git log as a graph, one line per commit. `glol` adds dates and authors
+- **Double-key Shortcuts:**
+  - `nn` - Open Neovim in the current folder (`nvim .`)
+  - `ee` - Exit the shell
 - **Navigation Shortcuts:**
   - `cdh`, `hh` - Go to `$DEV_HOME`
   - `dots` - Go to `$DOTFILES_HOME`
