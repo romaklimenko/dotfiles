@@ -144,10 +144,10 @@ link_file() {
 }
 
 # -----------------------------------------------------------------------------
-# Step 4: Link shell, tmux, Ghostty and Neovim configuration
+# Step 4: Link shell, tmux, Ghostty, Hunk and Neovim configuration
 # -----------------------------------------------------------------------------
 
-print_info "[4/8] Linking shell, tmux, Ghostty and Neovim configuration..."
+print_info "[4/8] Linking shell, tmux, Ghostty, Hunk and Neovim configuration..."
 
 link_file "$DOTFILES_DIR/shell/.zshrc" "$HOME/.zshrc"
 link_file "$DOTFILES_DIR/shell/.zprofile" "$HOME/.zprofile"
@@ -155,6 +155,7 @@ link_file "$DOTFILES_DIR/shell/.bashrc" "$HOME/.bashrc"
 link_file "$DOTFILES_DIR/shell/.profile" "$HOME/.profile"
 link_file "$DOTFILES_DIR/tmux/tmux.conf" "$HOME/.tmux.conf"
 link_file "$DOTFILES_DIR/ghostty/config" "$HOME/.config/ghostty/config"
+link_file "$DOTFILES_DIR/hunk/config.toml" "$HOME/.config/hunk/config.toml"
 link_file "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 
 # Earlier versions linked these. .bashrc now loads .bash_aliases from the
@@ -166,7 +167,7 @@ for old in "$HOME/.bash_aliases" "$HOME/.config/tmux/pick-pane.sh"; do
     fi
 done
 
-print_success "Shell, tmux, Ghostty and Neovim configuration linked"
+print_success "Shell, tmux, Ghostty, Hunk and Neovim configuration linked"
 echo ""
 
 # -----------------------------------------------------------------------------

@@ -28,6 +28,8 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - Selected text is copied to the system clipboard when you release the mouse button
   - Links are clickable with Cmd+click, also inside tmux
 
+- **Hunk Configuration:** Terminal diff viewer linked to `~/.config/hunk/config.toml` with the `vitesse-black` theme
+
 - **Neovim Configuration:** VS Code-style editing shortcuts, multicursors, Telescope file tabs, Git previews, and Git staging and commits through vim-fugitive, with Danish-keyboard alternatives (from [romaklimenko/nvim](https://github.com/romaklimenko/nvim))
   - Integrated as git submodule
   - Shared across macOS and Linux
@@ -125,6 +127,8 @@ dotfiles/
 │   └── config        # Ghostty config, linked to ~/.config/ghostty/config
 ├── git/
 │   └── ignore        # Global git ignore, installed to ~/.config/git/ignore
+├── hunk/
+│   └── config.toml   # Hunk config, linked to ~/.config/hunk/config.toml
 ├── install/          # Installation script and GitHub Pages
 │   ├── install.sh    # macOS and Ubuntu installer
 │   └── index.html    # Landing page
@@ -199,6 +203,10 @@ The file sets these options:
 Alt+Left and Alt+Right keep Ghostty's defaults. They send Esc b and Esc f, which jump by word in zsh and bash. tmux reads the same keys as Alt+B and Alt+F. After the tmux prefix, Ctrl+B, Alt+Left and Alt+Right resize the pane instead, and so do Alt+Up and Alt+Down.
 
 Cmd+click opens a link such as `https://example.com`. With tmux mouse mode on, tmux can take the click. Hold Shift while you click to let Ghostty handle it. A file path such as `writers.py:169` is not a URL, so Ghostty does not open it in your editor.
+
+### Hunk
+
+Install Hunk with `brew bundle --file Brewfile`. The installer links `hunk/config.toml` to `~/.config/hunk/config.toml`. The file sets the `vitesse-black` theme and Hunk's layout options.
 
 ### Update Neovim Configuration
 
@@ -439,13 +447,17 @@ These keys work without the prefix. Hold Alt and press the same key you'd press 
 | Alt+Shift+Left, Alt+Shift+Right | Go to the previous or next window. Plain Alt+Left and Alt+Right still jump by word in the shell |
 | Alt+Shift+Up, Alt+Shift+Down | Go to the previous or next session, in the order of the session list |
 | Alt+C | Open a new window in the current pane's folder |
+| Alt+" | Split the pane into top and bottom, in the same folder |
+| Alt+% | Split the pane into left and right, in the same folder |
 | Alt+H, Alt+J, Alt+K, Alt+L | Move to the pane on the left, below, above or on the right |
+| Alt+Shift+H, Alt+Shift+J, Alt+Shift+K, Alt+Shift+L | Resize the pane left, down, up or right by 5 cells |
+| Ctrl+Alt+arrows | Resize the pane by 1 cell |
 | Alt+Z | Zoom the pane to the full window, or back |
 | Alt+X | Close the pane, after you confirm |
 | Alt+R | Reload the config |
 | Alt+' | Open a floating pane. `*` needs Shift on a Danish keyboard, so Alt uses `'`, the same key without Shift. Alt+Shift+' works too |
 
-tmux catches these keys before the program in the pane sees them. In zsh and bash, they replace commands few people use, such as Alt+C, which capitalizes a word. Alt+B and Alt+F still reach the shell, so Alt+Left and Alt+Right jump by word. GNOME Terminal and some other Linux terminals use Alt+1 to Alt+9 to switch their own tabs. If Alt+2 doesn't change the tmux window there, turn off that shortcut in the terminal's preferences.
+tmux catches these keys before the program in the pane sees them. In zsh and bash, they replace commands few people use, such as Alt+C, which capitalizes a word. Alt+B and Alt+F still reach the shell, so Alt+Left and Alt+Right jump by word. Plain Alt+Up and Alt+Down still reach Neovim, where they move lines. GNOME Terminal and some other Linux terminals use Alt+1 to Alt+9 to switch their own tabs. If Alt+2 doesn't change the tmux window there, turn off that shortcut in the terminal's preferences.
 
 These commands work in any shell:
 
