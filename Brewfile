@@ -16,6 +16,16 @@ brew "fd"
 brew "hunk"
 brew "midnight-commander"
 
+# Yazi file manager, and the tools it uses for previews and search.
+# Yazi also uses fd and ripgrep from above.
+brew "yazi"
+brew "ffmpeg"      # video thumbnails
+brew "sevenzip"    # archive previews and extraction
+brew "poppler"     # PDF previews
+brew "resvg"       # SVG previews
+brew "imagemagick" # HEIC, JPEG XL and font previews
+brew "fzf"         # z in Yazi: jump to a subfolder by typing part of its name
+
 # Terminal app
 cask "ghostty"
 

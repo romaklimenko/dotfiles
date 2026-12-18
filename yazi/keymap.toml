@@ -1,0 +1,8 @@
+# Yazi keys, linked to ~/.config/yazi by install.sh.
+# prepend_keymap adds keys in front of Yazi's defaults, which all still work.
+# Reference: https://yazi-rs.github.io/docs/configuration/keymap
+
+[[mgr.prepend_keymap]]
+on = "<Enter>"
+run = "plugin enter-or-open"
+desc = "Enter the folder, or open the file"

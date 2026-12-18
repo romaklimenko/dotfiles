@@ -1,0 +1,8 @@
+# Yazi config, linked to ~/.config/yazi by install.sh.
+# Yazi merges this file over its defaults, so it only holds what differs.
+# Reference: https://yazi-rs.github.io/docs/configuration/yazi
+
+[mgr]
+# Show dotfiles such as .gitignore and .github, the way VS Code's explorer
+# does. Press . in Yazi to hide or show them for the current session.
+show_hidden = true

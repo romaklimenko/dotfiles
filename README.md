@@ -30,7 +30,13 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
 
 - **Hunk Configuration:** Terminal diff viewer linked to `~/.config/hunk/config.toml` with the `vitesse-black` theme
 
-- **Neovim Configuration:** VS Code-style editing shortcuts, multicursors, Telescope file tabs, Git previews, and Git staging and commits through vim-fugitive, with Danish-keyboard alternatives (from [romaklimenko/nvim](https://github.com/romaklimenko/nvim))
+- **Yazi Configuration:** A file manager in the terminal, with previews:
+  - `yy` opens it, and when you quit, the shell moves to the folder you were in
+  - Enter goes into a folder, or opens a file in Neovim
+  - Image, PDF and video previews in Ghostty, also inside tmux
+  - Dotfiles are shown, as in VS Code's Explorer
+
+- **Neovim Configuration:** VS Code-style editing shortcuts, multicursors, Telescope file tabs, Git previews, Git staging and commits through vim-fugitive, and the Yazi file manager in a floating window, with Danish-keyboard alternatives (from [romaklimenko/nvim](https://github.com/romaklimenko/nvim))
   - Integrated as git submodule
   - Shared across macOS and Linux
 
@@ -76,6 +82,7 @@ On Ubuntu:
 sudo apt update && sudo apt install zsh tmux neovim ripgrep fd-find git nodejs
 chsh -s "$(command -v zsh)"
 ```
+Ubuntu's own repositories don't have Yazi. To install it, add Yazi's APT repository, as described in [Yazi's installation guide](https://yazi-rs.github.io/docs/installation).
 
 3. Install oh-my-zsh, if it isn't there yet:
 ```bash
@@ -90,6 +97,7 @@ ln -s ~/Work/dotfiles/shell/.bashrc ~/.bashrc
 ln -s ~/Work/dotfiles/shell/.profile ~/.profile
 ln -s ~/Work/dotfiles/tmux/tmux.conf ~/.tmux.conf
 mkdir -p ~/.config && ln -s ~/Work/dotfiles/nvim ~/.config/nvim
+ln -s ~/Work/dotfiles/yazi ~/.config/yazi
 ```
 
 5. Install shared agent configuration and the global git ignore (Node.js 20+):
@@ -146,6 +154,10 @@ dotfiles/
 ├── tmux/
 │   ├── tmux.conf     # tmux config, linked to ~/.tmux.conf
 │   └── ws.sh         # Opens a workspace session, for ws and :ws
+├── yazi/             # Yazi config, linked to ~/.config/yazi
+│   ├── yazi.toml     # Shows dotfiles
+│   ├── keymap.toml   # Enter goes into folders
+│   └── plugins/      # enter-or-open, the plugin behind Enter
 └── .gitignore        # Security patterns
 ```
 
@@ -215,7 +227,9 @@ selections, Ctrl+Z for undo, and Ctrl+W for closing tabs. Telescope opens file
 results in tabs with Enter. Use F4 for project search, F6 for Git changes,
 F7 for all matching selections, and F8/Shift+F8 to switch tabs when the
 terminal captures Ctrl+Shift or Ctrl+Tab shortcuts. Space g s opens the
-vim-fugitive status window, where you stage files and commit. Press Space in
+vim-fugitive status window, where you stage files and commit. Space y y
+opens the Yazi file manager at the current file, as described in
+[Use Yazi in Neovim](#use-yazi-in-neovim). Press Space in
 normal mode to see the shortcut menu. See the [Neovim shortcut guide](https://github.com/romaklimenko/nvim#everyday-shortcuts)
 for the complete mappings and editing steps.
 
@@ -292,6 +306,7 @@ keychain-env HUSKER_ONLINE_TOKEN HUSKER_ONLINE_TOKEN_LABS
 - Node.js 20 or newer (for the agent config sync)
 - Neovim 0.11.3 or newer and ripgrep (optional, for the nvim config)
 - tmux (optional, for the tmux config)
+- Yazi (optional, for `yy` and Space y y in Neovim)
 
 ## Troubleshooting
 
@@ -329,6 +344,7 @@ The zsh configuration includes:
 - **Double-key Shortcuts:**
   - `nn` - Open Neovim in the current folder (`nvim .`)
   - `ee` - Exit the shell
+  - `yy` - Open the Yazi file manager. `q` quits and moves the shell to Yazi's folder, `Q` quits and stays
 - **Navigation Shortcuts:**
   - `cdh`, `hh` - Go to `$DEV_HOME`
   - `dots` - Go to `$DOTFILES_HOME`
@@ -511,6 +527,103 @@ Sessions don't survive a reboot or `tmux kill-server`. Run `ws` for each workspa
 | `tmux/tmux.conf` | `~/.tmux.conf` (link) | tmux |
 
 The installer links the file, so a change in the repository applies at the next reload.
+
+## Yazi
+
+[Yazi](https://yazi-rs.github.io) is a file manager that runs in the terminal. Use it the way you use Finder or VS Code's Explorer: look around a project, preview files, and copy, move, rename or delete them. The Brewfile installs Yazi and the tools it uses for previews.
+
+Yazi shows three columns. The left one is the parent folder, the middle one is the folder you're in, and the right one previews the file or folder under the cursor. Text files show with syntax colors. Images, PDFs, videos and archives get previews too.
+
+### Open and quit Yazi
+
+Type `yy` in the shell. Yazi opens in the current folder. `yy ~/Downloads` opens another folder.
+
+Press `q` to quit. The shell then moves to the folder Yazi was in, so you can use Yazi to find a folder and keep working there. Press `Q` to quit and leave the shell where it was.
+
+Yazi's own docs call this shell function `y`. Here it's `yy`, to match `nn` and `ee`. Plain `yazi` works too, but it never moves the shell.
+
+### Move around
+
+| Keys | Action |
+| --- | --- |
+| `j` and `k`, or Down and Up | Move down and up |
+| `l` or Right | Go into the folder |
+| `h` or Left | Go up to the parent folder |
+| Enter | Go into the folder, or open the file |
+| `gg` and `G` | Go to the top and the bottom of the list |
+| `J` and `K` | Scroll the preview down and up |
+| `z` | Find a file or folder below this one by typing part of its name, and jump to it |
+| `g` `h` | Go to your home folder. `g` `d` goes to Downloads |
+| `.` | Hide or show dotfiles |
+| F1 | List every key. On a laptop keyboard, you may need Fn+F1 |
+
+Enter opens a text file in Neovim. Quit Neovim to come back to Yazi in the same place. Images and PDFs open in the macOS app for that file type, such as Preview. Press `O` to choose how to open the file. The list depends on the file type: `$EDITOR` opens it in Neovim, Open uses the macOS default app, and Reveal shows it in Finder.
+
+### Copy, move, rename and delete
+
+Most actions work on the selected files. With nothing selected, they work on the file under the cursor.
+
+| Keys | Action |
+| --- | --- |
+| Space | Select or unselect the file, and move down |
+| `v` | Select a range: press `v`, then move with `j` and `k` |
+| Ctrl+A | Select every file in the folder |
+| Esc | Clear the selection |
+| `y` | Copy the files |
+| `x` | Cut the files |
+| `p` | Paste them into the folder you're in. `P` overwrites files with the same name |
+| `d` | Move the files to the Trash. `D` deletes them for good |
+| `a` | Create a file. End the name with `/` to create a folder, such as `docs/` |
+| `r` | Rename the file |
+| `c` `c` | Copy the file's full path to the clipboard. `c` `f` copies only its name |
+
+For example, to move two files into a `docs` folder: select both with Space, press `x`, go into `docs` with `l`, and press `p`.
+
+Copies and moves run in the background. Press `w` to see their progress.
+
+### Find files
+
+| Keys | Action |
+| --- | --- |
+| `s` | Search file names in this folder and every folder below it. Enter opens a result. Esc ends the search |
+| `S` | Search the text inside files in the same way, with ripgrep |
+| `f` | Filter: show only the files in this folder whose names contain what you type |
+| `/` | Jump to the next file whose name matches. `n` and `N` go to the next and previous match |
+| `,` then a letter | Sort the folder. `,` `m` sorts by the time you changed the file, `,` `s` by size and `,` `n` by name. A capital letter, such as `,` `M`, reverses the order |
+
+On a Danish keyboard, `/` is Shift+7 and `,` needs no Shift.
+
+### Work in tabs
+
+Each Yazi tab shows its own folder, like the tabs in Finder. Press `t` `t` to open a tab in the current folder. Number keys `1` to `9` switch between tabs. Ctrl+C closes a tab, and it quits Yazi when it's the last one.
+
+To copy files between two folders, open the source in one tab and the destination in another. Select and copy in the first tab with `y`, switch with `2`, and paste with `p`.
+
+### Use Yazi in Neovim
+
+In Neovim, press Space y y to open Yazi in a floating window, with the current file under the cursor. Enter opens a file the way Telescope does: in a new tab, or in the current tab when that tab is empty. Space y p opens Yazi at the project root, and Space y r opens it at the file you last had under the cursor.
+
+Inside that window, Ctrl+T, Ctrl+V and Ctrl+X open the file in a tab or a split, and F1 lists the extra keys. See [Browse files with Yazi](https://github.com/romaklimenko/nvim#browse-files-with-yazi) in the Neovim README for the full list.
+
+### Image previews inside tmux
+
+Ghostty can draw images, and tmux passes them through from Yazi. The settings are in `tmux/tmux.conf`: `allow-passthrough`, a larger `input-buffer-size`, and `update-environment` for `TERM` and `TERM_PROGRAM`.
+
+After you pull a change to these settings, reload the tmux config with Ctrl+B, `r`. Then detach with Ctrl+B, `d`, and run `ws` to attach again, so tmux reads `TERM_PROGRAM` from Ghostty. If images still don't show, close every session with `tmux kill-server` and open them again with `ws`. `tmux kill-server` also stops the agents that run in those sessions.
+
+Images don't show in Yazi inside Neovim, because Neovim's terminal can't draw them. Text and PDF previews still work.
+
+### Config files
+
+| File in this repository | Installed to | Used for |
+| --- | --- | --- |
+| `yazi/yazi.toml` | `~/.config/yazi` (the folder is linked) | Shows dotfiles. `show_hidden = true` |
+| `yazi/keymap.toml` | | Maps Enter to the `enter-or-open` plugin |
+| `yazi/plugins/enter-or-open.yazi/main.lua` | | Goes into the folder under the cursor, or opens the files |
+
+Yazi's own Enter opens a folder in `$EDITOR`, so it would start Neovim in that folder. Inside Neovim, it would close Yazi. The `enter-or-open` plugin makes Enter go into folders instead.
+
+Yazi merges these files over its defaults, so they hold only what differs. To change more, see [Yazi's configuration docs](https://yazi-rs.github.io/docs/configuration/overview).
 
 ## Claude Code and Codex Configuration
 

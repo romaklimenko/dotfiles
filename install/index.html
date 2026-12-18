@@ -841,8 +841,19 @@
 </div>
 
 <div class="feature">
+  <h4>Yazi Configuration</h4>
+  <p>A file manager in the terminal, with previews:</p>
+<ul>
+    <li><code>yy</code> opens it, and when you quit, the shell moves to the folder you were in</li>
+    <li>Enter goes into a folder, or opens a file in Neovim</li>
+    <li>Image, PDF and video previews in Ghostty, also inside tmux</li>
+    <li>Dotfiles are shown, as in VS Code's Explorer</li>
+  </ul>
+</div>
+
+<div class="feature">
   <h4>Neovim Configuration</h4>
-  <p>VS Code-style editing shortcuts, multicursors, Telescope file tabs, Git previews, and Git staging and commits through vim-fugitive, with Danish-keyboard alternatives (from <a href="https://github.com/romaklimenko/nvim">romaklimenko/nvim</a>)</p>
+  <p>VS Code-style editing shortcuts, multicursors, Telescope file tabs, Git previews, Git staging and commits through vim-fugitive, and the Yazi file manager in a floating window, with Danish-keyboard alternatives (from <a href="https://github.com/romaklimenko/nvim">romaklimenko/nvim</a>)</p>
 <ul>
     <li>Integrated as git submodule</li>
     <li>Shared across macOS and Linux</li>
@@ -909,6 +920,7 @@
 <ul>
     <li><code>nn</code> - Open Neovim in the current folder (<code>nvim .</code>)</li>
     <li><code>ee</code> - Exit the shell</li>
+    <li><code>yy</code> - Open the Yazi file manager. <code>q</code> quits and moves the shell to Yazi's folder, <code>Q</code> quits and stays</li>
 </ul>
 
 <h3>Navigation Shortcuts</h3>

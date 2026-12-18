@@ -23,6 +23,18 @@ fi
 alias nn='nvim .'
 alias ee='exit'
 
+# Yazi file manager. When you quit with q, the shell moves to the folder Yazi
+# was in. Q quits and leaves the shell where it was. Yazi's docs call this
+# wrapper y; yy matches nn and ee.
+yy() {
+    local tmp cwd
+    tmp="$(mktemp -t yazi-cwd.XXXXXX)"
+    command yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+    rm -f -- "$tmp"
+}
+
 # -----------------------------------------------------------------------------
 # Workspaces
 # -----------------------------------------------------------------------------
