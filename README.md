@@ -36,7 +36,7 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - Image, PDF and video previews in Ghostty, also inside tmux
   - Dotfiles are shown, as in VS Code's Explorer
 
-- **Neovim Configuration:** VS Code-style editing shortcuts, multicursors, Telescope file tabs, Git previews, Git staging and commits through vim-fugitive, and the Yazi file manager in a floating window, with Danish-keyboard alternatives (from [romaklimenko/nvim](https://github.com/romaklimenko/nvim))
+- **Neovim Configuration:** Native Vim editing, Telescope file and buffer search, Git previews and commits, and a floating Yazi file manager. Press `Space f c` for the [Neovim cheat sheet](https://github.com/romaklimenko/nvim#neovim-cheat-sheet).
   - Integrated as git submodule
   - Shared across macOS and Linux
 
@@ -222,16 +222,18 @@ Install Hunk with `brew bundle --file Brewfile`. The installer links `hunk/confi
 
 ### Update Neovim Configuration
 
-The Neovim submodule includes Ctrl+F for file search, Ctrl+D for multiple
-selections, Ctrl+Z for undo, and Ctrl+W for closing tabs. Telescope opens file
-results in tabs with Enter. Use F4 for project search, F6 for Git changes,
-F7 for all matching selections, and F8/Shift+F8 to switch tabs when the
-terminal captures Ctrl+Shift or Ctrl+Tab shortcuts. Space g s opens the
-vim-fugitive status window, where you stage files and commit. Space y y
-opens the Yazi file manager at the current file, as described in
-[Use Yazi in Neovim](#use-yazi-in-neovim). Press Space in
-normal mode to see the shortcut menu. See the [Neovim shortcut guide](https://github.com/romaklimenko/nvim#everyday-shortcuts)
-for the complete mappings and editing steps.
+Press `Space f f` to find a file or `Space f g` to search the project. Enter
+opens a file in the current window. Use `Space b` to switch back, `Space f b`
+to pick an open buffer or `Ctrl+T` in the picker to open a separate tab.
+
+Use `u` to undo, `Ctrl+R` to redo and `.` to repeat an edit. Ordinary yanks
+and deletes stay in Vim registers. Copy a line to the system clipboard with
+`Space y y` and paste it with `Space p`.
+
+Press Space in Normal mode to see the menu. Use `Space g s` to stage and
+commit changes or `Space z z` to [open Yazi](#use-yazi-in-neovim).
+Press `Space f c` to read the [Neovim cheat sheet](https://github.com/romaklimenko/nvim#neovim-cheat-sheet)
+inside Neovim.
 
 `~/.config/nvim` links to this submodule, so source changes are already
 local. Restart Neovim after changes and install missing plugins with
@@ -306,7 +308,7 @@ keychain-env HUSKER_ONLINE_TOKEN HUSKER_ONLINE_TOKEN_LABS
 - Node.js 20 or newer (for the agent config sync)
 - Neovim 0.11.3 or newer and ripgrep (optional, for the nvim config)
 - tmux (optional, for the tmux config)
-- Yazi (optional, for `yy` and Space y y in Neovim)
+- Yazi (optional, for `yy` and `Space z z` in Neovim)
 
 ## Troubleshooting
 
@@ -473,7 +475,7 @@ These keys work without the prefix. Hold Alt and press the same key you'd press 
 | Alt+R | Reload the config |
 | Alt+' | Open a floating pane. `*` needs Shift on a Danish keyboard, so Alt uses `'`, the same key without Shift. Alt+Shift+' works too |
 
-tmux catches these keys before the program in the pane sees them. In zsh and bash, they replace commands few people use, such as Alt+C, which capitalizes a word. Alt+B and Alt+F still reach the shell, so Alt+Left and Alt+Right jump by word. Plain Alt+Up and Alt+Down still reach Neovim, where they move lines. GNOME Terminal and some other Linux terminals use Alt+1 to Alt+9 to switch their own tabs. If Alt+2 doesn't change the tmux window there, turn off that shortcut in the terminal's preferences.
+tmux catches these keys before the program in the pane sees them. In zsh and bash, they replace commands few people use, such as Alt+C, which capitalizes a word. Alt+B and Alt+F still reach the shell, so Alt+Left and Alt+Right jump by word. GNOME Terminal and some other Linux terminals use Alt+1 to Alt+9 to switch their own tabs. If Alt+2 doesn't change the tmux window there, turn off that shortcut in the terminal's preferences.
 
 These commands work in any shell:
 
@@ -601,9 +603,9 @@ To copy files between two folders, open the source in one tab and the destinatio
 
 ### Use Yazi in Neovim
 
-In Neovim, press Space y y to open Yazi in a floating window, with the current file under the cursor. Enter opens a file the way Telescope does: in a new tab, or in the current tab when that tab is empty. Space y p opens Yazi at the project root, and Space y r opens it at the file you last had under the cursor.
+Press `Space z z` in Neovim to open Yazi at the current file. Use `Space z p` for the project root or `Space z r` to resume. Enter opens a file in the current window. If you select several files with Space, press Enter and use `:next` and `:previous` to move between them.
 
-Inside that window, Ctrl+T, Ctrl+V and Ctrl+X open the file in a tab or a split, and F1 lists the extra keys. See [Browse files with Yazi](https://github.com/romaklimenko/nvim#browse-files-with-yazi) in the Neovim README for the full list.
+Use `Ctrl+V` for a vertical split, `Ctrl+X` for a horizontal split or `Ctrl+T` for a new tab. Press F1 for more keys or see [Browse files with Yazi](https://github.com/romaklimenko/nvim#browse-files-with-yazi).
 
 ### Image previews inside tmux
 
