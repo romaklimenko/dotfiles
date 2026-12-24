@@ -222,6 +222,9 @@ Install Hunk with `brew bundle --file Brewfile`. The installer links `hunk/confi
 
 ### Update Neovim Configuration
 
+Run `nn` or `nvim .` to open Telescope in the current folder. The project
+tree stays closed until you press `Space e` in Normal mode.
+
 Press `Space f f` to find a file or `Space f g` to search the project. Enter
 opens a file in the current window. Use `Space b` to switch back, `Space f b`
 to pick an open buffer or `Ctrl+T` in the picker to open a separate tab.
