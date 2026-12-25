@@ -350,6 +350,8 @@ The zsh configuration includes:
   - `nn` - Open Neovim in the current folder (`nvim .`)
   - `ee` - Exit the shell
   - `yy` - Open the Yazi file manager. `q` quits and moves the shell to Yazi's folder, `Q` quits and stays
+- **Neovim Tutor:**
+  - `vimtutor-ai` - Open Claude Code as a Neovim tutor that knows your keymaps. It uses Sonnet at low effort. `vimtutor-ai "how do I create a file?"` starts with that question
 - **Navigation Shortcuts:**
   - `cdh`, `hh` - Go to `$DEV_HOME`
   - `dots` - Go to `$DOTFILES_HOME`

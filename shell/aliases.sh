@@ -16,6 +16,19 @@ if command -v nvim >/dev/null 2>&1; then
     alias vi='nvim'
 fi
 
+# Neovim tutor in Claude Code. It runs in the dotfiles folder, so Claude can
+# read the keymaps, and the shell stays where it was. Arguments become the
+# first question: vimtutor-ai "how do I create a file?"
+vimtutor-ai() {
+    local prompt="You are my Neovim tutor.
+Answer with the idiomatic Vim way first: operators, motions, text objects, buffers and native commands. Say in one or two sentences why it works that way.
+If my question assumes a VS Code habit, name the habit and show what to do instead.
+Check nvim/lua/editor/keymaps.lua and nvim/lua/plugins before naming a shortcut, and say whether it is built in or my own mapping.
+Point to the matching :help page.
+Don't edit files unless I ask."
+    (cd "$DOTFILES_HOME" && claude --model sonnet --effort low --append-system-prompt "$prompt" "$@")
+}
+
 # -----------------------------------------------------------------------------
 # Double-key shortcuts for the most used commands
 # -----------------------------------------------------------------------------
