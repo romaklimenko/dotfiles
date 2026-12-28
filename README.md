@@ -16,13 +16,13 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
 - **tmux Configuration:** Made for running several coding agents side by side:
   - Ctrl+B prefix, one session per workspace opened with `ws`, one window per agent
   - tmux windows and panes named after the agent's session, or after the folder at a shell prompt
-  - Alt+W, or Ctrl+B, `w`, lists every workspace and agent, so you can switch between them
-  - Alt shortcuts that skip the prefix, such as Alt+2 for window 2
+  - Ctrl+B, `w` lists every workspace and agent, and Ctrl+B, Tab finds one when you type part of its name
+  - tmux takes only Ctrl+B from the programs in the panes, so Alt keys keep working in the shell, Neovim and the agents
   - A highlighted PREFIX in the status bar while tmux waits for the next key
   - Copied text goes to the system clipboard
 
 - **Ghostty Configuration:** A small config for the Ghostty terminal app:
-  - Left Option works as Alt, for tmux shortcuts such as Alt+W, and Ctrl+B, then Alt+arrows
+  - Left Option works as Alt, for Alt keys in the shell and the agents, and for Ctrl+B, then Alt+arrows in tmux
   - Alt+Left and Alt+Right still jump by word in the shell
   - Right Option still types Danish symbols such as `{`, `[` and `@`
   - Selected text is copied to the system clipboard when you release the mouse button
@@ -406,9 +406,9 @@ When an agent is running in the pane, there's no shell prompt to type `ws` at. U
 
 In a session, press Ctrl+B and then `c` to open a new window in the workspace folder, and start an agent there.
 
-### Switch between agents with Alt+W or Ctrl+B, w
+### Switch between agents with Ctrl+B, w
 
-Press Alt+W, or press Ctrl+B, then `w`. A list opens with every session and its windows, one window per agent, named after the agent's session.
+Press Ctrl+B, then `w`. A list opens with every session and its windows, one window per agent, named after the agent's session.
 
 Each session is one workspace, and `(attached)` marks the one a terminal shows now. Under it are its windows, numbered `1:`, `2:` and so on, and `*` marks the window you are in. The list unfolds the window you are in, so its pane gets a line of its own that repeats the window's name: it is the same agent, once as the window and once as its pane. Each line starts with a key in brackets, such as `(3)`. Press that key to go there at once.
 
@@ -424,7 +424,15 @@ Use these keys in the list:
 | `x` | Close the selected window, after you confirm |
 | Esc or `q` | Close the list |
 
-Alt+S, or Ctrl+B, `s`, shows only the sessions, one per workspace. Both lists open without the preview.
+Ctrl+B, `s` shows only the sessions, one per workspace. Both lists open without the preview.
+
+### Find an agent by name with Ctrl+B, Tab
+
+Press Ctrl+B, then Tab. A box opens at the bottom of the window with one line for every window in every session. Each line starts with the window's name, then its session and window number, such as `backstage:2`.
+
+Type part of the agent's name, such as `login`. The box keeps only the lines that match, with the best match on top. Press Enter to go to the top line, or pick another line with Up and Down first. Esc closes the box.
+
+Ctrl+B, then Shift+Tab does the same for sessions, one line per workspace.
 
 ### Keys
 
@@ -434,11 +442,16 @@ While tmux waits for the key after the prefix, a highlighted `PREFIX` appears le
 
 tmux catches Ctrl+B before the program in the pane sees it. In Neovim, Ctrl+B scrolls up a page. In zsh and bash, it moves the cursor one character left. In Claude Code, it sends a running command to the background. Press Ctrl+B twice to send it to the program.
 
+Ctrl+B is the only key that tmux takes. Every other key goes to the program in the pane, so Alt keys work there as usual: Alt+B and Alt+F jump by word in the shell.
+
 | Keys | Action |
 | --- | --- |
 | Ctrl+B, `w` | List sessions and windows, and switch |
 | Ctrl+B, `s` | List sessions, and switch |
+| Ctrl+B, Tab | Find a window in any session: type part of its name and press Enter |
+| Ctrl+B, Shift+Tab | Find a session the same way |
 | Ctrl+B, `(` or `)` | Go to the previous or next session |
+| Ctrl+B, `L` (Shift+L) | Go back to the session you were in before |
 | Ctrl+B, `1` to `9` | Go to that window |
 | Ctrl+B, `n` or `p` | Go to the next or previous window |
 | Ctrl+B, `c` | Open a new window in the current pane's folder |
@@ -447,7 +460,9 @@ tmux catches Ctrl+B before the program in the pane sees it. In Neovim, Ctrl+B sc
 | Ctrl+B, `"` | Split the pane into top and bottom, in the same folder |
 | Ctrl+B, `%` | Split the pane into left and right, in the same folder |
 | Ctrl+B, `h` `j` `k` `l` | Move to the pane on the left, below, above or on the right |
+| Ctrl+B, `;` | Go back to the pane you were in before |
 | Ctrl+B, Alt+arrows | Resize the pane by 5 cells. Keep pressing Alt+arrows within half a second to resize more |
+| Ctrl+B, Ctrl+arrows | Resize the pane by 1 cell. On macOS, Mission Control uses Ctrl+arrows: turn those shortcuts off in System Settings, or drag the border between two panes with the mouse |
 | Ctrl+B, `z` | Zoom the pane to the full window, or back |
 | Ctrl+B, `*` | Open a floating pane over the window, in the current pane's folder. Close it with `exit` or Ctrl+B, `x` |
 | Ctrl+B, `!` | Move the pane to a window of its own |
@@ -460,27 +475,7 @@ tmux catches Ctrl+B before the program in the pane sees it. In Neovim, Ctrl+B sc
 | Ctrl+B, `:` | Type a tmux command, such as `ws backstage` or `kill-session` |
 | Ctrl+B, Ctrl+B | Send Ctrl+B to the program in the pane |
 
-These keys work without the prefix. Hold Alt and press the same key you'd press after Ctrl+B. In Ghostty on macOS, Alt is the left Option key.
-
-| Keys | Action |
-| --- | --- |
-| Alt+W | List sessions and windows, and switch |
-| Alt+S | List sessions, and switch |
-| Alt+1 to Alt+9 | Go to that window |
-| Alt+Shift+Left, Alt+Shift+Right | Go to the previous or next window. Plain Alt+Left and Alt+Right still jump by word in the shell |
-| Alt+Shift+Up, Alt+Shift+Down | Go to the previous or next session, in the order of the session list |
-| Alt+C | Open a new window in the current pane's folder |
-| Alt+" | Split the pane into top and bottom, in the same folder |
-| Alt+% | Split the pane into left and right, in the same folder |
-| Alt+H, Alt+J, Alt+K, Alt+L | Move to the pane on the left, below, above or on the right |
-| Alt+Shift+H, Alt+Shift+J, Alt+Shift+K, Alt+Shift+L | Resize the pane left, down, up or right by 5 cells |
-| Ctrl+Alt+arrows | Resize the pane by 1 cell |
-| Alt+Z | Zoom the pane to the full window, or back |
-| Alt+X | Close the pane, after you confirm |
-| Alt+R | Reload the config |
-| Alt+' | Open a floating pane. `*` needs Shift on a Danish keyboard, so Alt uses `'`, the same key without Shift. Alt+Shift+' works too |
-
-tmux catches these keys before the program in the pane sees them. In zsh and bash, they replace commands few people use, such as Alt+C, which capitalizes a word. Alt+B and Alt+F still reach the shell, so Alt+Left and Alt+Right jump by word. GNOME Terminal and some other Linux terminals use Alt+1 to Alt+9 to switch their own tabs. If Alt+2 doesn't change the tmux window there, turn off that shortcut in the terminal's preferences.
+Ctrl+B, `r` reads `~/.tmux.conf` again. That adds and changes keys, but it does not remove a key that you deleted from the file. The key keeps working until every session is closed and tmux starts again. To remove it at once, press Ctrl+B, then `:`, and type `unbind-key` with the key, such as `unbind-key -n M-w` for Alt+W without the prefix.
 
 These commands work in any shell:
 
