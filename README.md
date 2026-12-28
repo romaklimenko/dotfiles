@@ -15,9 +15,10 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
 
 - **tmux Configuration:** Made for running several coding agents side by side:
   - Ctrl+B prefix, one session per workspace opened with `ws`, one window per agent
+  - On a Danish keyboard, `æ` works as a one-key prefix: `æ`, `n` goes to the next window, and `æ` twice types the letter
   - tmux windows and panes named after the agent's session, or after the folder at a shell prompt
   - Ctrl+B, `w` lists every workspace and agent, and Ctrl+B, Tab finds one when you type part of its name
-  - tmux takes only Ctrl+B from the programs in the panes, so Alt keys keep working in the shell, Neovim and the agents
+  - tmux takes only Ctrl+B and `æ` from the programs in the panes, so Alt keys keep working in the shell, Neovim and the agents
   - A highlighted PREFIX in the status bar while tmux waits for the next key
   - Copied text goes to the system clipboard
 
@@ -442,7 +443,9 @@ While tmux waits for the key after the prefix, a highlighted `PREFIX` appears le
 
 tmux catches Ctrl+B before the program in the pane sees it. In Neovim, Ctrl+B scrolls up a page. In zsh and bash, it moves the cursor one character left. In Claude Code, it sends a running command to the background. Press Ctrl+B twice to send it to the program.
 
-Ctrl+B is the only key that tmux takes. Every other key goes to the program in the pane, so Alt keys work there as usual: Alt+B and Alt+F jump by word in the shell.
+On a Danish keyboard, `æ` does the same as Ctrl+B with one key: `æ`, then `c` opens a new window. Read "Press æ in place of Ctrl+B" below before you type Danish in a pane.
+
+Ctrl+B and `æ` are the only keys that tmux takes. Every other key goes to the program in the pane, so Alt keys work there as usual: Alt+B and Alt+F jump by word in the shell.
 
 | Keys | Action |
 | --- | --- |
@@ -475,6 +478,7 @@ Ctrl+B is the only key that tmux takes. Every other key goes to the program in t
 | Ctrl+B, `r` | Reload the config |
 | Ctrl+B, `:` | Type a tmux command, such as `ws backstage` or `kill-session` |
 | Ctrl+B, Ctrl+B | Send Ctrl+B to the program in the pane |
+| `æ`, `æ` | Type the letter `æ` in the program in the pane |
 
 Ctrl+B, `r` reads `~/.tmux.conf` again. That adds and changes keys, but it does not remove a key that you deleted from the file. The key keeps working until every session is closed and tmux starts again. To remove it at once, press Ctrl+B, then `:`, and type `unbind-key` with the key, such as `unbind-key -n M-w` for Alt+W without the prefix.
 
@@ -486,6 +490,20 @@ These commands work in any shell:
 | `ws backstage` | Open or go back to a workspace's session |
 | `tmux kill-session -t backstage` | Close one session and everything running in it |
 | `tmux kill-server` | Close every session |
+
+### Press æ in place of Ctrl+B
+
+On a Danish keyboard, `æ` is a second prefix. Press `æ`, release it, and then press the key from the table in "Keys". `æ`, then `n` goes to the next window, the same as Ctrl+B, then `n`. Ctrl+B keeps working.
+
+tmux catches `æ` before the program in the pane sees it. To type the letter, press `æ` twice. Shift+`æ` types `Æ` as usual, and text that you paste keeps its `æ`.
+
+The trap is Danish text. If you type "næste" with one `æ`, tmux takes the `æ` and reads the `s` as a command. `æ`, then `s` is the key for the session list, so the list opens in the middle of your word. Press `q` to close the list, and type the word again with `æ` twice.
+
+If you press `æ` by mistake, `PREFIX` shows in the status bar. Press Esc to cancel it.
+
+A keyboard layout without the letter, such as US English, never sends `æ`. Nothing changes there: use Ctrl+B.
+
+If you write Danish in the terminal every day, turn the second prefix off. In `tmux/tmux.conf`, change `set -g prefix2 æ` to `set -g prefix2 None`, and press Ctrl+B, then `r`. To use another key, put it in place of `æ` in two lines of that file: `set -g prefix2 æ` and `bind æ send-prefix -2`.
 
 ### Copy text
 
