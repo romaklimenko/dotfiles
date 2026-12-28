@@ -454,6 +454,7 @@ Ctrl+B is the only key that tmux takes. Every other key goes to the program in t
 | Ctrl+B, `L` (Shift+L) | Go back to the session you were in before |
 | Ctrl+B, `1` to `9` | Go to that window |
 | Ctrl+B, `n` or `p` | Go to the next or previous window |
+| Ctrl+B, `a` | Go back to the window you were in before. Press it again to return, so it flips between two agents |
 | Ctrl+B, `c` | Open a new window in the current pane's folder |
 | Ctrl+B, `,` | Rename the window. The name stays until you rename it again |
 | Ctrl+B, `&` | Close the window, after you confirm |
