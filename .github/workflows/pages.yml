@@ -24,7 +24,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -41,6 +41,24 @@ jobs:
           # Upload install directory
           path: 'install'
 
+      # The first try may fail without failing the job. The second try below
+      # decides the result.
       - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      # deploy-pages lists the run's artifacts right after the upload. Sometimes
+      # GitHub doesn't list the new artifact yet, and the step fails with:
+      #   No artifacts named "github-pages" were found for this workflow run.
+      # Wait, then deploy once more. The second try must not upload again: two
+      # artifacts named github-pages in one run make deploy-pages fail too.
+      # These two steps are skipped when the first try succeeds.
+      - name: Wait before the second try
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages, second try
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
