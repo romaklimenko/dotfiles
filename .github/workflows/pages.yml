@@ -26,6 +26,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      # One artifact name per attempt: github-pages-1, then github-pages-2 for a
+      # re-run. A re-run uploads into the same run. With one fixed name,
+      # deploy-pages found two artifacts there and failed with:
+      #   Multiple artifacts named "github-pages" were unexpectedly found
+      # With this name, "Re-run failed jobs" deploys its own upload.
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -40,6 +47,7 @@ jobs:
         with:
           # Upload install directory
           path: 'install'
+          name: ${{ env.PAGES_ARTIFACT }}
 
       # The first try may fail without failing the job. The second try below
       # decides the result.
@@ -47,13 +55,14 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: true
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
 
       # deploy-pages lists the run's artifacts right after the upload. Sometimes
       # GitHub doesn't list the new artifact yet, and the step fails with:
-      #   No artifacts named "github-pages" were found for this workflow run.
-      # Wait, then deploy once more. The second try must not upload again: two
-      # artifacts named github-pages in one run make deploy-pages fail too.
-      # These two steps are skipped when the first try succeeds.
+      #   No artifacts named "github-pages-1" were found for this workflow run.
+      # Wait, then deploy the same artifact once more. These two steps are
+      # skipped when the first try succeeds.
       - name: Wait before the second try
         if: steps.deployment.outcome == 'failure'
         run: sleep 30
@@ -62,3 +71,5 @@ jobs:
         id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
