@@ -18,7 +18,8 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - On a Danish keyboard, `æ` works as a one-key prefix: `æ`, `n` goes to the next window, and `æ` twice types the letter
   - tmux windows and panes named after the agent's session, or after the folder at a shell prompt
   - Ctrl+B, `w` lists every workspace and agent, and Ctrl+B, Tab finds one when you type part of its name
-  - tmux takes only Ctrl+B and `æ` from the programs in the panes, so Alt keys keep working in the shell, Neovim and the agents
+  - Alt+Shift+Left and Alt+Shift+Right go to the previous and next window, with no prefix
+  - tmux takes only four keys from the programs in the panes: Ctrl+B, `æ` and those two. The other Alt keys keep working in the shell, Neovim and the agents
   - A highlighted PREFIX in the status bar while tmux waits for the next key
   - Copied text goes to the system clipboard
 
@@ -213,7 +214,7 @@ The file sets these options:
 - `clipboard-write = allow` lets tmux and Neovim set the clipboard with OSC 52 without a prompt.
 - `macos-icon = custom` with `macos-custom-icon` shows the Terminal.app icon in the Dock and the app switcher. The path points at `Terminal.icns` inside Terminal.app, so the repository holds no copy of Apple's icon. Finder still shows the Ghostty icon, because Ghostty can't change the icon in its signed app bundle.
 
-Alt+Left and Alt+Right keep Ghostty's defaults. They send Esc b and Esc f, which jump by word in zsh and bash. tmux reads the same keys as Alt+B and Alt+F. After the tmux prefix, Ctrl+B, Alt+Left and Alt+Right resize the pane instead, and so do Alt+Up and Alt+Down.
+Alt+Left and Alt+Right keep Ghostty's defaults. They send Esc b and Esc f, which jump by word in zsh and bash. tmux reads the same keys as Alt+B and Alt+F. After the tmux prefix, Ctrl+B, Alt+Left and Alt+Right resize the pane instead, and so do Alt+Up and Alt+Down. With Shift, the two keys switch tmux windows: Alt+Shift+Left goes to the previous window and Alt+Shift+Right to the next.
 
 Cmd+click opens a link such as `https://example.com`. With tmux mouse mode on, tmux can take the click. Hold Shift while you click to let Ghostty handle it. A file path such as `writers.py:169` is not a URL, so Ghostty does not open it in your editor.
 
@@ -445,7 +446,9 @@ tmux catches Ctrl+B before the program in the pane sees it. In Neovim, Ctrl+B sc
 
 On a Danish keyboard, `æ` does the same as Ctrl+B with one key: `æ`, then `c` opens a new window. Read "Press æ in place of Ctrl+B" below before you type Danish in a pane.
 
-Ctrl+B and `æ` are the only keys that tmux takes. Every other key goes to the program in the pane, so Alt keys work there as usual: Alt+B and Alt+F jump by word in the shell.
+Two keys need no prefix. Alt+Shift+Left goes to the previous window and Alt+Shift+Right to the next. Stepping through the agents is the most frequent move, so it gets one chord.
+
+tmux takes four keys from the program in the pane: Ctrl+B, `æ` and those two. Every other key goes to the program, so the other Alt keys work there as usual: Alt+B and Alt+F jump by word in the shell.
 
 | Keys | Action |
 | --- | --- |
@@ -457,6 +460,7 @@ Ctrl+B and `æ` are the only keys that tmux takes. Every other key goes to the p
 | Ctrl+B, `L` (Shift+L) | Go back to the session you were in before |
 | Ctrl+B, `1` to `9` | Go to that window |
 | Ctrl+B, `n` or `p` | Go to the next or previous window |
+| Alt+Shift+Left or Alt+Shift+Right | Go to the previous or next window, with no prefix. Plain Alt+Left and Alt+Right still jump by word in the shell |
 | Ctrl+B, `a` | Go back to the window you were in before. Press it again to return, so it flips between two agents |
 | Ctrl+B, `c` | Open a new window in the current pane's folder |
 | Ctrl+B, `,` | Rename the window. The name stays until you rename it again |
