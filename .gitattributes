@@ -1,0 +1,5 @@
+# Docker Desktop writes a PATH block into ~/.zprofile and ~/.profile, which are
+# links to these files. The filter hides that block from git. install.sh defines
+# it, because git does not read filter commands from a repository.
+shell/.profile  filter=docker-desktop
+shell/.zprofile filter=docker-desktop

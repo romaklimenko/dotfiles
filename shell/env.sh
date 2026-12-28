@@ -62,17 +62,19 @@ _dotfiles_path_first "$HOME/.cargo/bin"
 _dotfiles_path_first "$HOME/bin"
 _dotfiles_path_first "$HOME/.local/bin"
 
-# Tailscale's Mac app ships its CLI inside the app bundle as "Tailscale".
-# macOS file names ignore case, so `tailscale` finds it once the folder is on
-# PATH. It goes last, so a Homebrew tailscale would still win.
-_dotfiles_tailscale=/Applications/Tailscale.app/Contents/MacOS
-if [ -d "$_dotfiles_tailscale" ]; then
+# Tools that Mac apps bring along. These folders go last, so a Homebrew version
+# of the same tool would still win.
+# - Tailscale ships its CLI inside the app bundle as "Tailscale". macOS file
+#   names ignore case, so `tailscale` finds it once the folder is on PATH.
+# - Docker Desktop links docker and kubectl into ~/.docker/bin.
+for _dotfiles_dir in /Applications/Tailscale.app/Contents/MacOS "$HOME/.docker/bin"; do
+    [ -d "$_dotfiles_dir" ] || continue
     case ":$PATH:" in
-        *":$_dotfiles_tailscale:"*) ;;
-        *) PATH="$PATH:$_dotfiles_tailscale" ;;
+        *":$_dotfiles_dir:"*) ;;
+        *) PATH="$PATH:$_dotfiles_dir" ;;
     esac
-fi
-unset _dotfiles_tailscale
+done
+unset _dotfiles_dir
 export PATH
 unset -f _dotfiles_path_first
 

@@ -10,7 +10,7 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - The standard oh-my-zsh aliases for git, ls and archives, plus Databricks shortcuts
   - How long the last command took, on the right of the prompt
   - Homebrew, cargo and `~/.local/bin` first on `PATH`, in login shells too
-  - The `tailscale` command from the Tailscale Mac app, when the app is installed
+  - The `tailscale` command from the Tailscale Mac app, and `docker` and `kubectl` from Docker Desktop, when the apps are installed
   - Tokens kept in the macOS Keychain and exported at shell start, never written to a file
 
 - **tmux Configuration:** Made for running several coding agents side by side:
@@ -125,6 +125,7 @@ dotfiles/
 ├── .github/          # GitHub Actions workflows
 │   └── workflows/
 │       └── pages.yml # GitHub Pages deployment
+├── .gitattributes    # Hides Docker Desktop's edits to the shell files from git
 ├── AGENTS.md         # Repository development instructions
 ├── CLAUDE.md         # One-line @AGENTS.md include
 ├── Brewfile          # Command-line tools for the Mac (brew bundle)
@@ -320,6 +321,14 @@ keychain-env HUSKER_ONLINE_TOKEN HUSKER_ONLINE_TOKEN_LABS
 ### macOS: commands come from /usr/bin instead of Homebrew
 
 Every new terminal window and tmux pane on macOS starts a login shell. Its `/etc/zprofile` runs `path_helper`, which moves `/usr/bin` in front of everything else. `~/.zprofile` loads `shell/env.sh` again afterwards, which puts Homebrew, cargo and `~/.local/bin` back in front. If `which git` shows `/usr/bin/git`, check that `~/.zprofile` links to `shell/.zprofile`, then open a new terminal.
+
+### Docker Desktop adds lines to .zprofile and .profile
+
+When Docker Desktop starts, it can write a block that begins with `# The following lines were added by Docker Desktop` at the top of `~/.zprofile` and `~/.profile`. Both are links into this repository, so the block lands in `shell/.zprofile` and `shell/.profile`. You can leave it there or delete it. `shell/env.sh` already puts `~/.docker/bin` on `PATH`, so `docker` works either way.
+
+`git status` and `git diff` don't show the block, and it can't end up in a commit. A git filter named `docker-desktop` removes it from what git reads. If `git status` does list the two files because of the block, the filter is missing from your clone. Run `dotsync` to add it.
+
+To stop Docker Desktop from writing the block at all, open its Settings, go to Advanced, and install the CLI tools to System. Docker then links them into `/usr/local/bin` and asks for your password.
 
 ### Permission Denied
 

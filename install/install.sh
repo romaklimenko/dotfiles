@@ -84,6 +84,13 @@ else
 fi
 
 cd "$DOTFILES_DIR"
+
+# Docker Desktop writes a PATH block into ~/.zprofile and ~/.profile when it
+# starts. Both are links into this repository. This filter, used by
+# .gitattributes, removes the block from what git sees. env.sh already puts
+# Docker's folder on PATH, so the block is never needed.
+git config filter.docker-desktop.clean \
+    "perl -0pe 's/^# The following lines were added by Docker Desktop to add commands to your PATH\.\n.*?^# End of Docker Desktop section\.\n\n?//msg'"
 echo ""
 
 # -----------------------------------------------------------------------------
