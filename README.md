@@ -16,10 +16,11 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
 - **tmux Configuration:** Made for running several coding agents side by side:
   - Ctrl+B prefix, one session per workspace opened with `ws`, one window per agent
   - On a Danish keyboard, `æ` works as a one-key prefix: `æ`, `n` goes to the next window, and `æ` twice types the letter
+  - The letter keys work in the Russian layout too: Ctrl+B, `с` opens a new window like Ctrl+B, `c`, and `ж` is the one-key prefix there
   - tmux windows and panes named after the agent's session, or after the folder at a shell prompt
   - Ctrl+B, `w` lists every workspace and agent, and Ctrl+B, Tab finds one when you type part of its name
   - Alt+Shift+Left and Alt+Shift+Right go to the previous and next window, with no prefix
-  - tmux takes only four keys from the programs in the panes: Ctrl+B, `æ` and those two. The other Alt keys keep working in the shell, Neovim and the agents
+  - tmux takes only five keys from the programs in the panes: Ctrl+B, `æ`, `ж` and those two. The other Alt keys keep working in the shell, Neovim and the agents
   - A highlighted PREFIX in the status bar while tmux waits for the next key
   - Copied text goes to the system clipboard
 
@@ -38,7 +39,7 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - Image, PDF and video previews in Ghostty, also inside tmux
   - Dotfiles are shown, as in VS Code's Explorer
 
-- **Neovim Configuration:** Native Vim editing, Telescope file and buffer search, Git previews and commits, and a floating Yazi file manager. Press `Space f c` for the [Neovim cheat sheet](https://github.com/romaklimenko/nvim#neovim-cheat-sheet).
+- **Neovim Configuration:** Native Vim editing, Telescope file and buffer search, Git previews and commits, and a floating Yazi file manager. Normal mode commands work in the Russian keyboard layout too. Press `Space f c` for the [Neovim cheat sheet](https://github.com/romaklimenko/nvim#neovim-cheat-sheet).
   - Integrated as git submodule
   - Shared across macOS and Linux
 
@@ -156,6 +157,7 @@ dotfiles/
 ├── tests/            # Agent config sync tests (npm test)
 ├── tmux/
 │   ├── tmux.conf     # tmux config, linked to ~/.tmux.conf
+│   ├── cyrillic-keys.sh # Copies the letter keys for the Russian layout
 │   └── ws.sh         # Opens a workspace session, for ws and :ws
 ├── yazi/             # Yazi config, linked to ~/.config/yazi
 │   ├── yazi.toml     # Shows dotfiles
@@ -457,9 +459,11 @@ tmux catches Ctrl+B before the program in the pane sees it. In Neovim, Ctrl+B sc
 
 On a Danish keyboard, `æ` does the same as Ctrl+B with one key: `æ`, then `c` opens a new window. Read "Press æ in place of Ctrl+B" below before you type Danish in a pane.
 
+The letter keys in the table work in the Russian layout too. Press the same key: Ctrl+B, then the `c` key opens a new window, although that key types `с` there. Read "Use the keys in the Russian layout" below for the keys that differ.
+
 Two keys need no prefix. Alt+Shift+Left goes to the previous window and Alt+Shift+Right to the next. Stepping through the agents is the most frequent move, so it gets one chord.
 
-tmux takes four keys from the program in the pane: Ctrl+B, `æ` and those two. Every other key goes to the program, so the other Alt keys work there as usual: Alt+B and Alt+F jump by word in the shell.
+tmux takes five keys from the program in the pane: Ctrl+B, `æ`, `ж` and those two. Every other key goes to the program, so the other Alt keys work there as usual: Alt+B and Alt+F jump by word in the shell.
 
 | Keys | Action |
 | --- | --- |
@@ -494,6 +498,7 @@ tmux takes four keys from the program in the pane: Ctrl+B, `æ` and those two. E
 | Ctrl+B, `:` | Type a tmux command, such as `ws backstage` or `kill-session` |
 | Ctrl+B, Ctrl+B | Send Ctrl+B to the program in the pane |
 | `æ`, `æ` | Type the letter `æ` in the program in the pane |
+| `ж`, `ж` | Type the letter `ж` in the program in the pane, in the Russian layout |
 
 Ctrl+B, `r` reads `~/.tmux.conf` again. That adds and changes keys, but it does not remove a key that you deleted from the file. The key keeps working until every session is closed and tmux starts again. To remove it at once, press Ctrl+B, then `:`, and type `unbind-key` with the key, such as `unbind-key -n M-w` for Alt+W without the prefix.
 
@@ -519,6 +524,40 @@ If you press `æ` by mistake, `PREFIX` shows in the status bar. Press Esc to can
 A keyboard layout without the letter, such as US English, never sends `æ`. Nothing changes there: use Ctrl+B.
 
 If you write Danish in the terminal every day, turn the second prefix off. In `tmux/tmux.conf`, change `set -g prefix2 æ` to `set -g prefix2 None`, and press Ctrl+B, then `r`. To use another key, put it in place of `æ` in two lines of that file: `set -g prefix2 æ` and `bind æ send-prefix -2`.
+
+### Use the keys in the Russian layout
+
+You can leave the Russian layout on when you press a tmux key. Press the same key as in the Danish layout. Ctrl+B, then the `c` key opens a new window in both layouts, although the key types `с` in the Russian one.
+
+Every letter key after the prefix works this way: `с` for `c`, `т` for `n`, `з` for `p`, `ц` for `w`. The letter keys in copy mode work too: `р`, `о`, `л` and `д` move the cursor like `h`, `j`, `k` and `l`, and `й` leaves like `q`. Digits are the same in both layouts.
+
+The prefix works in both layouts:
+
+- Ctrl+B is the same chord.
+- The `æ` key types `ж` in the Russian layout, and `ж` is a prefix there. `ж`, then `т` goes to the next window, like `æ`, then `n`. Press `ж` twice to type the letter.
+
+The trap is Russian text, as it is Danish text with `æ`. If you type "уже" with one `ж`, tmux takes the `ж` and reads the `е` as `t`, the key for the clock. A clock fills the pane. Press any key to close it, and type the word again with `ж` twice. Text that you paste keeps its `ж`.
+
+If you write Russian in the terminal every day, turn the `ж` prefix off. In `tmux/tmux.conf`, delete the two lines `bind -n ж switch-client -T prefix` and `bind ж send-keys -l ж`. Then run `tmux unbind-key -n ж` in a shell, because a reload does not remove a key. Ctrl+B still works in the Russian layout.
+
+Symbol keys still follow the layout. tmux gets a character from the terminal and never learns which key you pressed. A Cyrillic letter can only come from the Russian layout, so tmux knows which key it was. A symbol such as `%` comes from both layouts, from different keys, and tmux can't tell them apart.
+
+| Key | Works in the Russian layout | Why |
+| --- | --- | --- |
+| Letters and digits | Yes | |
+| `,` `.` `;` `:` `'` `*` | Yes | The Russian layout types a letter with these keys: `б` `ю` `Б` `Ю` `ё` `Ё` |
+| `"` `!` | Yes | Both layouts type them with Shift+2 and Shift+1 |
+| `%` `&` `(` `)` `[` `]` `$` `?` | No | The Russian layout types another symbol with the same key. Shift+5 gives `:` there, so Ctrl+B, Shift+5 opens the command prompt and does not split the pane |
+
+Three more things need the Danish layout:
+
+- The `(y/n)` question after Ctrl+B, `x` and Ctrl+B, `&`. tmux reads only `y` as yes. The same key types `н` in the Russian layout, and tmux takes that as no.
+- The lists from Ctrl+B, `w` and Ctrl+B, `s`. The arrow keys, Enter and Esc work in both layouts. The letter keys in the list, such as `q` and `x`, don't.
+- Text that you type after Ctrl+B, `:`, such as `ws backstage`.
+
+The copies come from a script. `tmux/tmux.conf` runs `tmux/cyrillic-keys.sh` on its last line. The script copies each key after the prefix, and each key in copy mode, to the Cyrillic letter on the same key. A key that you add to `tmux.conf` gets its copy at the next reload with Ctrl+B, `r`.
+
+The script holds the list of pairs. They follow the macOS layouts named Danish and Russian. `tmux.conf` finds the script in `$DOTFILES_HOME/tmux`, or in `~/Work/dotfiles/tmux` when `DOTFILES_HOME` is not set.
 
 ### Copy text
 
@@ -561,8 +600,9 @@ Sessions don't survive a reboot or `tmux kill-server`. Run `ws` for each workspa
 | File in this repository | Installed to | Used by |
 | --- | --- | --- |
 | `tmux/tmux.conf` | `~/.tmux.conf` (link) | tmux |
+| `tmux/cyrillic-keys.sh` | Not installed. `tmux.conf` runs it from `$DOTFILES_HOME/tmux` | tmux, for the keys in the Russian layout |
 
-The installer links the file, so a change in the repository applies at the next reload.
+The installer links `tmux.conf`, so a change in the repository applies at the next reload.
 
 ## Yazi
 
