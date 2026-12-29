@@ -423,6 +423,8 @@ Press Ctrl+B, then `w`. A list opens with every session and its windows, one win
 
 Each session is one workspace, and `(attached)` marks the one a terminal shows now. Under it are its windows, numbered `1:`, `2:` and so on, and `*` marks the window you are in. The list unfolds the window you are in, so its pane gets a line of its own that repeats the window's name: it is the same agent, once as the window and once as its pane. Each line starts with a key in brackets, such as `(3)`. Press that key to go there at once.
 
+Below the list, a box shows a preview of the selected line. For a window, the preview is the part of the agent's screen around the cursor, so you see the agent's latest output without going to it. For a session, the preview shows its windows side by side. Move with Up and Down to look at each agent in turn.
+
 Use these keys in the list:
 
 | Keys | Action |
@@ -431,11 +433,11 @@ Use these keys in the list:
 | Enter | Go to the selected window or pane |
 | The key in brackets, such as `3` | Go to that line at once |
 | Left, Right | Fold or unfold a session or window |
-| `v` | Show or hide a preview of the selected window |
+| `v` | Hide the preview. Press `v` again for a larger preview, and a third time for the usual size |
 | `x` | Close the selected window, after you confirm |
 | Esc or `q` | Close the list |
 
-Ctrl+B, `s` shows only the sessions, one per workspace. Both lists open without the preview.
+Ctrl+B, `s` shows only the sessions, one per workspace, with the same preview.
 
 ### Find an agent by name with Ctrl+B, Tab
 
