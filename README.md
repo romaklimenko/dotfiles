@@ -39,7 +39,7 @@ Dotfiles for macOS and Ubuntu by Roman Klimenko ([@romaklimenko](https://github.
   - Image, PDF and video previews in Ghostty, also inside tmux
   - Dotfiles are shown, as in VS Code's Explorer
 
-- **Neovim Configuration:** Native Vim editing, Telescope file and buffer search, Git previews and commits, and a floating Yazi file manager. Normal mode commands work in the Russian keyboard layout too. Press `Space f c` for the [Neovim cheat sheet](https://github.com/romaklimenko/nvim#neovim-cheat-sheet).
+- **Neovim Configuration:** Native Vim editing, Telescope file and buffer search, Git previews and commits, Markdown drawn in place, and a floating Yazi file manager. Normal mode commands work in the Russian keyboard layout too. Press `Space f c` for the [Neovim cheat sheet](https://github.com/romaklimenko/nvim#neovim-cheat-sheet).
   - Integrated as git submodule
   - Shared across macOS and Linux
 
@@ -242,6 +242,12 @@ Press Space in Normal mode to see the menu. Use `Space g s` to stage and
 commit changes or `Space z z` to [open Yazi](#use-yazi-in-neovim).
 Press `Space f c` to read the [Neovim cheat sheet](https://github.com/romaklimenko/nvim#neovim-cheat-sheet)
 inside Neovim.
+
+Open a `.md` file and Neovim draws the Markdown in place: headings get icons
+and tables get borders. The line under the cursor shows the raw text. Run
+`:RenderMarkdown toggle` to turn the drawing off or on. See
+[Read and edit Markdown](https://github.com/romaklimenko/nvim#read-and-edit-markdown)
+for the other commands.
 
 `~/.config/nvim` links to this submodule, so source changes are already
 local. Restart Neovim after changes and install missing plugins with
